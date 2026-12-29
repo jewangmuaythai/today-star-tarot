@@ -12,7 +12,7 @@ Google Play 스토어 2호 앱 출시용 TWA(Trusted Web Activity) 대상 주소
 |---|---|
 | `index.html` | 앱 본체 (단일 HTML, 외부 CDN·스크립트·폰트 0건) |
 | `manifest.webmanifest` | PWA 매니페스트 (앱 이름·아이콘·테마 색·standalone) |
-| `sw.js` | 오프라인 캐시 서비스 워커 (`today-star-v1`) |
+| `sw.js` | 오프라인 캐시 서비스 워커 (`today-star-v2`) |
 | `privacy.html` | 개인정보처리방침 (한국어 + English, 단일 HTML) |
 | `icon-192.png` · `icon-512.png` · `icon-maskable-512.png` | 앱 아이콘 |
 | `.nojekyll` | GitHub Pages에서 Jekyll 처리 없이 정적 파일 그대로 배포 |
