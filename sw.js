@@ -1,6 +1,6 @@
 /* 오늘의 별 — 운세·타로·행운 번호 · 오프라인 캐시 서비스 워커
    정적 파일만 캐시한다. 서버 통신·개인정보 전송은 없다. */
-var CACHE_NAME = 'today-star-v1';
+var CACHE_NAME = 'today-star-v2';
 var PRECACHE = [
   './',
   './index.html',
