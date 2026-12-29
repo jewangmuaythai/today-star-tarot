@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>개인정보처리방침 · 오늘의 별 — 운세·타로·행운 번호</title>
+<meta name="description" content="오늘의 별 — 운세·타로·행운 번호(운영: 무에타이 제왕회관) 개인정보처리방침. 생년월일과 기록은 서버로 전송되지 않고 기기 안에만 저장됩니다.">
+<meta name="theme-color" content="#060a1c">
+<meta property="og:title" content="개인정보처리방침 · 오늘의 별 — 운세·타로·행운 번호">
+<meta property="og:description" content="생년월일과 기록은 서버로 전송되지 않고 기기 안에만 저장됩니다.">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --bg:#060a1c; --bg-2:#0b1230; --card:#0e1636; --card-2:#121c44;
+  --line:rgba(226,186,100,.22); --line-2:rgba(226,186,100,.40);
+  --text:#f5edd9; --body:#c9cce0; --muted:#9aa0bd; --dim:#7b82a3;
+  --gold:#e6bd63; --gold-bright:#f3d58b; --gold-deep:#b98f3a;
+  --gold-soft:rgba(230,189,99,.12); --gold-line:rgba(230,189,99,.42);
+  --rose:#d98a9b; --rose-soft:rgba(217,138,155,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  background-image:
+    radial-gradient(900px 420px at 15% -140px, rgba(230,189,99,.12), transparent 70%),
+    radial-gradient(760px 400px at 100% 0px, rgba(96,116,214,.16), transparent 70%);
+  color:var(--text);
+  font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",Pretendard,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  line-height:1.72; font-size:15.5px; letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased;
+  word-break:keep-all;
+}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px 72px}
+a{color:var(--gold-bright);text-decoration:underline;text-underline-offset:2px;word-break:break-all}
+.en{word-break:normal}
+
+/* 상단 */
+.hero{padding:34px 0 22px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px;margin-bottom:20px}
+.brand-mark{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none;
+  background:linear-gradient(160deg,#1c2a63,#0b1230 62%,#060a1c);
+  border:1px solid var(--gold-line);
+  box-shadow:0 6px 18px rgba(230,189,99,.16);
+}
+.brand-mark svg{width:26px;height:26px;display:block}
+.brand-name{font-weight:800;font-size:16.5px;letter-spacing:.1px;line-height:1.3}
+.brand-sub{font-size:11.5px;color:var(--muted);margin-top:1px;line-height:1.3}
+.hero-kicker{font-size:12.5px;font-weight:800;color:var(--gold);letter-spacing:2.2px;margin-bottom:8px}
+h1{font-size:clamp(26px,5.6vw,38px);font-weight:900;line-height:1.22;letter-spacing:-.03em}
+.hero-sub{margin-top:10px;color:var(--body);font-size:15px;max-width:700px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--gold-bright);
+  border:1px solid var(--gold-line);background:var(--gold-soft);border-radius:999px;padding:5px 12px;
+}
+.chip.plain{color:var(--muted);border-color:var(--line);background:rgba(255,255,255,.03)}
+.chip.rose{color:var(--rose);border-color:rgba(217,138,155,.42);background:var(--rose-soft)}
+.lang-nav{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.lang-nav a{
+  display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:10px;
+  border:1px solid var(--line);background:var(--card);color:var(--text);text-decoration:none;
+  font-size:13.5px;font-weight:700;
+}
+.lang-nav a:hover{border-color:var(--gold-line);color:var(--gold-bright)}
+
+/* 핵심 요약 카드 */
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:24px 0 8px}
+.s-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 14px}
+.s-card .s-ico{width:28px;height:28px;margin-bottom:8px;color:var(--gold)}
+.s-card .s-ico svg{width:28px;height:28px;display:block}
+.s-card b{display:block;font-size:13.5px;color:var(--gold-bright);margin-bottom:5px;letter-spacing:.1px}
+.s-card span{font-size:12.5px;color:var(--body);line-height:1.58;display:block}
+
+/* 목차 */
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 6px}
+.toc a{
+  font-size:12.5px;font-weight:700;color:var(--body);text-decoration:none;
+  border:1px solid var(--line);background:rgba(255,255,255,.025);border-radius:8px;padding:5px 10px;
+}
+.toc a:hover{color:var(--gold-bright);border-color:var(--gold-line)}
+
+/* 본문 섹션 */
+section.doc{margin-top:34px;padding-top:26px;border-top:1px solid var(--line);scroll-margin-top:14px}
+section.doc:first-of-type{margin-top:26px}
+.sec-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.sec-num{
+  flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+  background:var(--gold-soft);border:1px solid var(--gold-line);color:var(--gold-bright);
+  font-size:13px;font-weight:900;
+}
+h2{font-size:clamp(18px,3.6vw,22px);font-weight:900;letter-spacing:-.02em;line-height:1.3}
+.sec-en{font-size:11.5px;font-weight:700;color:var(--dim);letter-spacing:1.2px;text-transform:uppercase;margin-top:1px}
+section.doc p{color:var(--body);margin:0 0 10px}
+section.doc p:last-child{margin-bottom:0}
+section.doc strong{color:var(--text)}
+.lead{border-left:3px solid var(--gold);padding:2px 0 2px 13px;margin:0 0 14px;color:var(--body)}
+.lead b{color:var(--text)}
+
+ul.list{list-style:none;margin:6px 0 0;display:grid;gap:8px}
+ul.list li{position:relative;padding-left:22px;color:var(--body);font-size:14.5px}
+ul.list li::before{
+  content:"";position:absolute;left:4px;top:.66em;width:6px;height:6px;border-radius:2px;
+  background:var(--gold);transform:rotate(45deg);
+}
+ul.list li b{color:var(--text)}
+
+/* 표 */
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:2px;margin:12px 0 0}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:560px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{color:var(--gold-bright);font-weight:800;font-size:12.5px;letter-spacing:.2px;white-space:nowrap;background:rgba(255,255,255,.02)}
+td{color:var(--body)}
+td b{color:var(--text)}
+tr:last-child td{border-bottom:0}
+.scroll-hint{display:none;font-size:12px;color:var(--muted);margin:6px 2px 0}
+
+.callout{
+  margin-top:14px;border-radius:14px;padding:14px 16px;
+  background:var(--gold-soft);border:1px solid var(--gold-line);color:var(--text);font-size:14px;line-height:1.68;
+}
+.callout b{color:var(--gold-bright)}
+.contact{margin-top:12px;background:var(--card-2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.contact div{display:flex;gap:10px;flex-wrap:wrap;padding:5px 0;font-size:14px;color:var(--body)}
+.contact div span:first-child{flex:none;width:84px;color:var(--muted);font-weight:700;font-size:12.5px;letter-spacing:.3px}
+
+.en-block{margin-top:50px;padding-top:30px;border-top:2px solid var(--line-2)}
+.en-block h1{font-size:clamp(24px,5vw,34px)}
+.en-block h2{letter-spacing:-.01em}
+.en-block .sec-num{font-size:12px}
+.en-block .scroll-hint{display:block}
+.en .s-card span, .en li{word-break:normal}
+
+footer.doc-foot{margin-top:46px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;line-height:1.7}
+footer.doc-foot strong{color:var(--body)}
+footer.doc-foot a{color:var(--gold-bright)}
+
+@media (max-width:640px){
+  .summary{grid-template-columns:1fr}
+  .s-card{display:flex;gap:12px;align-items:flex-start;padding:13px 14px}
+  .s-card .s-ico{margin:0;flex:none;width:26px;height:26px}
+  .s-card .s-ico svg{width:26px;height:26px}
+  body{font-size:15px}
+  .scroll-hint{display:block}
+  .contact div span:first-child{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none"><path d="M16 3l3.2 9.3 9.8 3.7-9.8 3.7L16 29l-3.2-9.3L3 16l9.8-3.7z" fill="#e6bd63"/><circle cx="26" cy="6" r="1.8" fill="#f5edd9"/><circle cx="6" cy="26" r="1.4" fill="#f5edd9" opacity=".7"/></svg>
+    </div>
+    <div>
+      <div class="brand-name">오늘의 별 — 운세·타로·행운 번호</div>
+      <div class="brand-sub">운영 · 무에타이 제왕회관 (Muay Thai Emperor Gym)</div>
+    </div>
+  </div>
+  <div class="hero-kicker">PRIVACY POLICY</div>
+  <h1>개인정보처리방침</h1>
+  <p class="hero-sub">《오늘의 별 — 운세·타로·행운 번호》 앱(이하 “앱”)은 이용자의 개인정보를 소중히 다룹니다. 이 방침은 앱이 어떤 정보를 어떻게 다루는지 한국어와 English로 안내합니다.</p>
+  <div class="hero-meta">
+    <span class="chip">시행일 2026-12-30</span>
+    <span class="chip plain">계정·회원가입 없음</span>
+    <span class="chip plain">서버 전송 없음</span>
+    <span class="chip plain">광고·분석 도구 없음</span>
+  </div>
+  <nav class="lang-nav" aria-label="언어 선택">
+    <a href="#ko">한국어</a>
+    <a href="#en">English</a>
+    <a href="./index.html">← 앱으로 돌아가기</a>
+  </nav>
+</header>
+
+<div class="summary">
+  <div class="s-card">
+    <div class="s-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2.2"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/><circle cx="12" cy="15" r="1.4"/></svg></div>
+    <div><b>기기 안에서만 저장</b><span>생년월일·타로 기록·행운 번호는 이 기기의 앱 저장소(localStorage)에만 보관됩니다.</span></div>
+  </div>
+  <div class="s-card">
+    <div class="s-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v10"/><path d="M8 9l4 4 4-4"/><path d="M4 17h16"/><path d="M6 20h12"/></svg></div>
+    <div><b>서버로 보내지 않음</b><span>입력한 내용은 어떤 서버·클라우드·제3자에게도 전송되지 않습니다.</span></div>
+  </div>
+  <div class="s-card">
+    <div class="s-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V5h6v2"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v5M14 11v5"/></svg></div>
+    <div><b>언제든 삭제</b><span>보관함에서 기록을 지우거나, 앱/브라우저 저장소를 삭제하면 바로 사라집니다.</span></div>
+  </div>
+</div>
+
+<!-- ═════════════ 한국어 ═════════════ -->
+<div id="ko" class="en" lang="ko">
+<nav class="toc" aria-label="목차">
+  <a href="#k1">1. 총칙</a><a href="#k2">2. 저장하는 정보</a><a href="#k3">3. 수집하지 않는 정보</a><a href="#k4">4. 이용 목적</a><a href="#k5">5. 제3자 제공</a><a href="#k6">6. 보관·삭제</a><a href="#k7">7. 안전 조치</a><a href="#k8">8. 아동</a><a href="#k9">9. 이용자 권리</a><a href="#k10">10. 방침 변경</a><a href="#k11">11. 문의</a><a href="#k12">12. 콘텐츠 고지</a>
+</nav>
+
+<section class="doc" id="k1">
+  <div class="sec-head"><div class="sec-num">1</div><div><h2>총칙</h2><div class="sec-en">Overview</div></div></div>
+  <p class="lead">이 개인정보처리방침은 <b>무에타이 제왕회관</b>(이하 “운영자”)이 제공하는 앱 <b>《오늘의 별 — 운세·타로·행운 번호》</b>에 적용됩니다. 앱은 회원가입이나 로그인이 없으며, 이용자가 입력한 정보를 운영자의 서버로 수집·전송하지 않습니다.</p>
+  <p>앱은 오늘의 운세, 타로 한 장, 행운 번호 뽑기, 보관함 기능을 제공하는 오락·참고용 콘텐츠 앱입니다. 방침에 별도로 적지 않은 내용은 관련 법령(개인정보 보호법 등)과 Google Play 정책을 따릅니다.</p>
+</section>
+
+<section class="doc" id="k2">
+  <div class="sec-head"><div class="sec-num">2</div><div><h2>앱이 저장하는 정보</h2><div class="sec-en">Information stored on your device</div></div></div>
+  <p>앱은 아래 정보를 이용자가 직접 입력하거나 앱을 사용하면서 만든 경우에만 <strong>이용자의 기기 안</strong>에 저장합니다. 서버 사본은 없습니다.</p>
+  <div class="box"><div class="table-wrap">
+  <table>
+    <thead><tr><th>항목</th><th>내용</th><th>저장 위치</th><th>입력 방식</th></tr></thead>
+    <tbody>
+      <tr><td><b>생년월일 또는 태어난 띠</b></td><td>오늘의 운세를 계산하기 위해 입력하는 값 (예: 1989-04-12 또는 ‘용띠’)</td><td>기기 내 앱 저장소(localStorage)</td><td>선택 입력</td></tr>
+      <tr><td><b>오늘의 타로 기록</b></td><td>날짜별로 뽑은 카드 번호와 정·역방향 여부</td><td>기기 내 앱 저장소(localStorage)</td><td>자동 저장</td></tr>
+      <tr><td><b>저장한 행운 번호</b></td><td>이용자가 ‘이 조합 저장’을 누른 번호 조합과 날짜</td><td>기기 내 앱 저장소(localStorage)</td><td>선택 저장</td></tr>
+      <tr><td><b>화면 설정</b></td><td>마지막으로 보던 탭 등 앱 화면 상태</td><td>기기 내 세션 저장소(sessionStorage)</td><td>자동</td></tr>
+    </tbody>
+  </table>
+  </div><p class="scroll-hint">← 표는 좌우로 밀어서 볼 수 있어요.</p></div>
+  <div class="callout"><b>요약</b> — 생년월일·기록은 서버로 전송되지 않고 기기 내에만 저장됩니다.</div>
+</section>
+
+<section class="doc" id="k3">
+  <div class="sec-head"><div class="sec-num">3</div><div><h2>수집하지 않는 정보</h2><div class="sec-en">Information we do not collect</div></div></div>
+  <p>앱은 아래 정보를 수집하거나 요청하지 않으며, 해당 권한을 사용하지 않습니다.</p>
+  <ul class="list">
+    <li><b>계정 정보</b> — 이름, 전화번호, 이메일 주소, 주소, 비밀번호 (회원가입 절차 없음)</li>
+    <li><b>기기 권한</b> — 위치, 연락처, 사진·동영상, 카메라, 마이크, 통화 기록, 문자 메시지</li>
+    <li><b>기기 식별자</b> — 광고 ID, IMEI 등 기기를 식별할 수 있는 값</li>
+    <li><b>이용 기록 분석</b> — 앱 분석(analytics), 충돌 보고, 맞춤형 광고를 위한 수집</li>
+  </ul>
+  <p>앱은 인터넷에 연결되지 않은 상태에서도 대부분의 기능이 동작하며, 운세·타로·행운 번호 계산은 모두 기기 안에서 이루어집니다.</p>
+</section>
+
+<section class="doc" id="k4">
+  <div class="sec-head"><div class="sec-num">4</div><div><h2>정보의 이용 목적</h2><div class="sec-en">How the information is used</div></div></div>
+  <p>기기 안에 저장된 정보는 오직 아래 목적으로만, 기기 안에서만 사용됩니다.</p>
+  <ul class="list">
+    <li>생년월일·띠를 바탕으로 오늘의 운세(총운 점수, 분야별 운세, 행운의 색·시간·방향)를 계산</li>
+    <li>오늘 뽑은 타로 카드와 저장한 행운 번호를 날짜별 보관함에 다시 보여 주기</li>
+    <li>앱을 다시 열었을 때 마지막 화면 상태를 이어서 보여 주기</li>
+  </ul>
+  <p>위 목적 이외의 용도로 정보를 사용하지 않으며, 어떤 정보도 운영자나 제3자에게 전송하지 않습니다.</p>
+</section>
+
+<section class="doc" id="k5">
+  <div class="sec-head"><div class="sec-num">5</div><div><h2>제3자 제공 및 국외 이전</h2><div class="sec-en">Sharing and international transfer</div></div></div>
+  <p>운영자는 이용자의 정보를 제3자에게 제공·판매·공유하지 않습니다. 앱은 외부 서버, 광고 네트워크, 분석 도구, 소셜 로그인 등 어떤 외부 서비스와도 데이터를 주고받지 않습니다.</p>
+  <p>앱은 정적 웹 페이지(GitHub Pages)로 제공되며, 이 호스팅 사업자가 웹 접속 과정에서 표준적인 접속 기록(IP 주소, 접속 시각, 브라우저 정보 등)을 자체 정책에 따라 처리할 수 있습니다. 이는 앱이 이용자의 생년월일·기록을 전송하는 것과는 무관합니다.</p>
+</section>
+
+<section class="doc" id="k6">
+  <div class="sec-head"><div class="sec-num">6</div><div><h2>보관 기간 및 삭제 방법</h2><div class="sec-en">Retention and deletion</div></div></div>
+  <p>저장된 정보는 이용자가 지우기 전까지 이용자의 기기에만 보관됩니다. 운영자는 서버에 사본을 갖고 있지 않습니다.</p>
+  <ul class="list">
+    <li><b>보관함에서 지우기</b> — 보관함의 휴지통 버튼으로 타로 기록·행운 번호를 하나씩 삭제할 수 있습니다.</li>
+    <li><b>생년월일 바꾸기·지우기</b> — 운세 화면의 ‘변경’에서 생년월일을 바꾸거나, 앱에 저장된 데이터를 지우면 됩니다.</li>
+    <li><b>전체 삭제</b> — 기기의 [설정 → 앱 → 오늘의 별 → 저장 공간 → 데이터 삭제] 또는 브라우저의 사이트 데이터 삭제, 앱 삭제로 모든 기록이 즉시 삭제됩니다.</li>
+  </ul>
+</section>
+
+<section class="doc" id="k7">
+  <div class="sec-head"><div class="sec-num">7</div><div><h2>안전성 확보 조치</h2><div class="sec-en">Security</div></div></div>
+  <ul class="list">
+    <li>앱은 입력 정보를 외부로 전송하지 않고 기기 내 저장소에만 보관하여, 전송 과정에서의 유출 위험을 원천적으로 줄입니다.</li>
+    <li>앱 파일은 HTTPS를 통한 보안 연결로 제공됩니다.</li>
+    <li>운영자는 이용자의 정보를 서버에 보관하지 않으므로, 서버 침해로 인한 개인정보 유출 가능성이 없습니다.</li>
+  </ul>
+</section>
+
+<section class="doc" id="k8">
+  <div class="sec-head"><div class="sec-num">8</div><div><h2>아동의 개인정보</h2><div class="sec-en">Children</div></div></div>
+  <p>앱은 연령 제한 없이 누구나 이용할 수 있는 오락용 콘텐츠이며, 아동을 포함한 어떤 이용자의 개인정보도 서버로 수집하지 않습니다. 보호자께서는 아동이 앱을 이용할 때 기기 사용 시간을 함께 살펴 주시기 바랍니다.</p>
+</section>
+
+<section class="doc" id="k9">
+  <div class="sec-head"><div class="sec-num">9</div><div><h2>이용자의 권리</h2><div class="sec-en">Your rights</div></div></div>
+  <p>이용자는 기기 안에 저장된 자신의 정보를 언제든지 조회·변경·삭제할 수 있습니다. 운영자는 서버에 정보를 보관하지 않으므로, 열람·정정·삭제 요구는 기기에서 직접 하실 수 있습니다. 그 밖에 궁금한 점은 아래 문의처로 연락해 주세요.</p>
+</section>
+
+<section class="doc" id="k10">
+  <div class="sec-head"><div class="sec-num">10</div><div><h2>방침의 변경</h2><div class="sec-en">Changes to this policy</div></div></div>
+  <p>이 방침이 바뀌면 앱 또는 이 페이지에 변경 내용과 시행일을 게시합니다. 중요한 변경(예: 광고 도입, 새로운 정보 처리 등)이 있는 경우에는 시행 전에 앱 화면에서 알려 드립니다.</p>
+</section>
+
+<section class="doc" id="k11">
+  <div class="sec-head"><div class="sec-num">11</div><div><h2>문의처</h2><div class="sec-en">Contact</div></div></div>
+  <div class="contact">
+    <div><span>앱 이름</span><span>오늘의 별 — 운세·타로·행운 번호</span></div>
+    <div><span>운영</span><span>무에타이 제왕회관</span></div>
+    <div><span>이메일</span><span><a href="mailto:Grand_Master@muaythai.or.kr">Grand_Master@muaythai.or.kr</a></span></div>
+    <div><span>웹사이트</span><span><a href="http://무에타이.com" target="_blank" rel="noopener">http://무에타이.com</a></span></div>
+    <div><span>시행일</span><span>2026년 12월 30일</span></div>
+  </div>
+</section>
+
+<section class="doc" id="k12">
+  <div class="sec-head"><div class="sec-num">12</div><div><h2>콘텐츠 안내</h2><div class="sec-en">Content notice</div></div></div>
+  <div class="callout">본 앱의 운세·타로·행운 번호는 오락 및 참고용 콘텐츠이며, 미래·건강·투자·복권 당첨 등을 보장하지 않습니다. 행운 번호는 복권 구매나 중요한 결정의 근거로 삼지 마세요.</div>
+</section>
+</div>
+
+<!-- ═════════════ English ═════════════ -->
+<div id="en" class="en-block en" lang="en">
+  <div class="hero-kicker">PRIVACY POLICY · ENGLISH</div>
+  <h1>Privacy Policy</h1>
+  <p class="hero-sub">This Privacy Policy explains how <strong>Today’s Star — Fortune · Tarot · Lucky Numbers</strong> (the “App”), operated by Muay Thai Emperor Gym (무에타이 제왕회관), handles your information. The App has no accounts and sends none of your information to any server.</p>
+  <div class="hero-meta">
+    <span class="chip">Effective 2026-12-30</span>
+    <span class="chip plain">No account</span>
+    <span class="chip plain">No server upload</span>
+    <span class="chip plain">No ads or analytics</span>
+  </div>
+
+  <section class="doc" id="e1">
+    <div class="sec-head"><div class="sec-num">1</div><div><h2>Overview</h2></div></div>
+    <p class="lead">This policy applies to the App provided by <b>Muay Thai Emperor Gym</b> (the “Operator”). The App is an entertainment and reference app offering a daily fortune, a one-card tarot reading, lucky numbers and a personal vault. Everything you enter is stored <b>only on your device</b>.</p>
+  </section>
+
+  <section class="doc" id="e2">
+    <div class="sec-head"><div class="sec-num">2</div><div><h2>Information stored on your device</h2></div></div>
+    <p>The App stores the following items only on your device, in the app’s local storage (localStorage / sessionStorage). There is no server copy.</p>
+    <div class="box"><div class="table-wrap">
+    <table>
+      <thead><tr><th>Item</th><th>Details</th><th>Storage</th><th>How it is added</th></tr></thead>
+      <tbody>
+        <tr><td><b>Birth date or zodiac animal</b></td><td>Used to calculate your daily fortune (e.g. 1989-04-12 or “Dragon”)</td><td>On-device app storage (localStorage)</td><td>Optional, entered by you</td></tr>
+        <tr><td><b>Tarot records</b></td><td>Card number and upright/reversed orientation drawn for each date</td><td>On-device app storage (localStorage)</td><td>Saved automatically</td></tr>
+        <tr><td><b>Saved lucky numbers</b></td><td>Number combinations you chose to save, with their date</td><td>On-device app storage (localStorage)</td><td>Optional, saved by you</td></tr>
+        <tr><td><b>Screen settings</b></td><td>Last opened tab and similar screen state</td><td>On-device session storage (sessionStorage)</td><td>Automatic</td></tr>
+      </tbody>
+    </table>
+    </div><p class="scroll-hint">← Scroll the table sideways to see all columns.</p></div>
+    <div class="callout"><b>Summary</b> — Your birth date and records are never sent to a server; they are stored only on your device.</div>
+  </section>
+
+  <section class="doc" id="e3">
+    <div class="sec-head"><div class="sec-num">3</div><div><h2>Information we do not collect</h2></div></div>
+    <ul class="list">
+      <li><b>Account data</b> — name, phone number, email address, postal address, password (there is no sign-up)</li>
+      <li><b>Device permissions</b> — location, contacts, photos/videos, camera, microphone, call logs, SMS</li>
+      <li><b>Device identifiers</b> — advertising ID, IMEI or similar identifiers</li>
+      <li><b>Analytics</b> — app analytics, crash reporting or personalized advertising data</li>
+    </ul>
+    <p>The App works mostly offline, and all fortune, tarot and number calculations are performed on your device.</p>
+  </section>
+
+  <section class="doc" id="e4">
+    <div class="sec-head"><div class="sec-num">4</div><div><h2>How the information is used</h2></div></div>
+    <ul class="list">
+      <li>To calculate today’s fortune (overall score, category readings, lucky color, time and direction) from your birth date or zodiac animal</li>
+      <li>To show your tarot draw and saved lucky numbers again by date in the vault</li>
+      <li>To restore the last screen when you reopen the App</li>
+    </ul>
+    <p>The information is not used for any other purpose and is never transmitted to the Operator or any third party.</p>
+  </section>
+
+  <section class="doc" id="e5">
+    <div class="sec-head"><div class="sec-num">5</div><div><h2>Sharing and international transfer</h2></div></div>
+    <p>We do not sell, share or provide your information to third parties. The App does not exchange data with any external server, advertising network, analytics service or social login.</p>
+    <p>The App is delivered as a static website (GitHub Pages). That hosting provider may process standard web access logs (IP address, access time, browser information) under its own policy. This is separate from the App itself, which does not transmit your birth date or records.</p>
+  </section>
+
+  <section class="doc" id="e6">
+    <div class="sec-head"><div class="sec-num">6</div><div><h2>Retention and deletion</h2></div></div>
+    <p>Data stays on your device until you delete it. The Operator keeps no server copy.</p>
+    <ul class="list">
+      <li><b>Delete items</b> — use the trash button in the vault to remove individual tarot records or lucky numbers.</li>
+      <li><b>Change birth date</b> — tap “변경” on the fortune screen, or clear the App’s stored data.</li>
+      <li><b>Delete everything</b> — Android [Settings → Apps → Today’s Star → Storage → Clear data], clearing the site data in a browser, or uninstalling the App removes all records immediately.</li>
+    </ul>
+  </section>
+
+  <section class="doc" id="e7">
+    <div class="sec-head"><div class="sec-num">7</div><div><h2>Security</h2></div></div>
+    <ul class="list">
+      <li>Your entries never leave the device, which removes the risk of interception in transit.</li>
+      <li>App files are served over HTTPS.</li>
+      <li>Because the Operator stores no user information on a server, there is no server-side data breach risk.</li>
+    </ul>
+  </section>
+
+  <section class="doc" id="e8">
+    <div class="sec-head"><div class="sec-num">8</div><div><h2>Children</h2></div></div>
+    <p>The App is general-audience entertainment content and does not collect personal information from any user, including children, on a server. Parents and guardians are encouraged to supervise children’s device use.</p>
+  </section>
+
+  <section class="doc" id="e9">
+    <div class="sec-head"><div class="sec-num">9</div><div><h2>Your rights</h2></div></div>
+    <p>You can view, change or delete your stored information on your device at any time. Since the Operator keeps no server copy, these actions are performed directly on your device. For any other question, please contact us below.</p>
+  </section>
+
+  <section class="doc" id="e10">
+    <div class="sec-head"><div class="sec-num">10</div><div><h2>Changes to this policy</h2></div></div>
+    <p>If this policy changes, we will post the change and its effective date in the App or on this page. For material changes (for example, introducing advertising or new data processing), we will notify you in the App before they take effect.</p>
+  </section>
+
+  <section class="doc" id="e11">
+    <div class="sec-head"><div class="sec-num">11</div><div><h2>Contact</h2></div></div>
+    <div class="contact">
+      <div><span>App</span><span>Today’s Star — Fortune · Tarot · Lucky Numbers (오늘의 별)</span></div>
+      <div><span>Operator</span><span>Muay Thai Emperor Gym (무에타이 제왕회관)</span></div>
+      <div><span>Email</span><span><a href="mailto:Grand_Master@muaythai.or.kr">Grand_Master@muaythai.or.kr</a></span></div>
+      <div><span>Website</span><span><a href="http://무에타이.com" target="_blank" rel="noopener">http://무에타이.com</a></span></div>
+      <div><span>Effective</span><span>December 30, 2026</span></div>
+    </div>
+  </section>
+
+  <section class="doc" id="e12">
+    <div class="sec-head"><div class="sec-num">12</div><div><h2>Content notice</h2></div></div>
+    <div class="callout">The fortune, tarot and lucky numbers in this App are for entertainment and reference only. They do not guarantee future outcomes, health, investment results or lottery winnings. Do not rely on lucky numbers for lottery purchases or important decisions.</div>
+  </section>
+</div>
+
+<footer class="doc-foot">
+  <p><strong>오늘의 별 — 운세·타로·행운 번호</strong> · 운영: 무에타이 제왕회관</p>
+  <p>문의: <a href="mailto:Grand_Master@muaythai.or.kr">Grand_Master@muaythai.or.kr</a> · <a href="http://무에타이.com" target="_blank" rel="noopener">http://무에타이.com</a></p>
+  <p>시행일 2026-12-30 · Effective December 30, 2026</p>
+</footer>
+
+</div>
+</body>
+</html>

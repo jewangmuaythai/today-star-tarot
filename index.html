@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>오늘의 별 — 운세·타로·행운 번호</title>
+<meta name="description" content="생년월일 한 번으로 매일 아침 보는 오늘의 운세, 메이저 아르카나 22장 타로 한 장, 1~45 행운 번호와 보관함까지.">
+<meta name="theme-color" content="#f5eddc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#060a1c" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1230'/%3E%3Cpath d='M32 12l5 13 13 5-13 5-5 13-5-13-13-5 13-5z' fill='%23e6bd63'/%3E%3Ccircle cx='48' cy='16' r='3' fill='%23f5edd9'/%3E%3Ccircle cx='15' cy='48' r='2' fill='%23f5edd9'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="application-name" content="오늘의 별">
+<style>
+/*
+  오늘의 별 — a look of its own
+  이 화면이 될 수 있는 것 셋 (재질과 색이 서로 다른 것):
+  1) 짙은 남색 벨벳 위에 펼친 금박 별자리 천 (남색·금)
+  2) 구리빛 황동 천체관측 원판 (황동·청록)
+  3) 크림빛 한지에 인쇄한 옛 천문 도감의 한 면 (아이보리·먹남색·금박)
+  고른 것: 3번 — 밤하늘을 인쇄한 금박 천문 도감.
+  라이트에서는 크림빛 도감 종이 위 먹남색 판화와 금박 테두리로, 다크에서는 같은 판본이 자정빛 남색 밤하늘로 바뀐다.
+  바탕색: 라이트 #f5eddc(도감 종이), 다크 #060a1c(자정 남색).
+  배치: 맨 위에 별과 오늘 날짜(간지)를 얹은 마스트헤드, 첫 화면은 원형 점수 별자리 고리와 네 칸 운세판,
+        타로는 금박 삽화를 넣은 도감 카드 판, 아랫단은 네 개의 별자리 탭.
+*/
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  color-scheme:light;
+  --bg:#f5eddc; --bg2:#e9dcc0; --halo:rgba(255,255,255,.6); --star:rgba(40,52,96,.32);
+  --ink:#1e2238; --soft:#52556c; --muted:#5d5f72;
+  --line:rgba(120,92,30,.22); --line-strong:rgba(120,92,30,.42);
+  --gold:#7c590d; --gold-bright:#a37a1a; --gold-soft:rgba(166,124,30,.12); --glow:rgba(166,124,30,.32);
+  --card:#fdf8ec; --card-2:#f7efdd; --field:#fffdf7;
+  --accent:#8f3849; --accent-soft:rgba(143,56,73,.08); --accent-line:rgba(143,56,73,.3);
+  --danger:#a8364a; --danger-ink:#ffffff;
+  --shadow:0 12px 34px rgba(74,54,14,.12); --shadow-sm:0 4px 14px rgba(74,54,14,.08);
+  --bar-bg:rgba(247,240,226,.92);
+  --toast-bg:#1e2238; --toast-ink:#f7efdd;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    color-scheme:dark;
+    --bg:#060a1c; --bg2:#111a42; --halo:rgba(86,102,190,.24); --star:rgba(246,236,210,.58);
+    --ink:#f5edd9; --soft:#b9bcd2; --muted:#999db8;
+    --line:rgba(226,186,104,.22); --line-strong:rgba(226,186,104,.42);
+    --gold:#e6bd63; --gold-bright:#ffd98a; --gold-soft:rgba(230,189,99,.12); --glow:rgba(230,189,99,.4);
+    --card:#0f1738; --card-2:#0b1230; --field:#0b1230;
+    --accent:#f2a5b4; --accent-soft:rgba(242,165,180,.1); --accent-line:rgba(242,165,180,.32);
+    --danger:#e26a7d; --danger-ink:#1b0c14;
+    --shadow:0 16px 44px rgba(0,0,0,.5); --shadow-sm:0 6px 18px rgba(0,0,0,.35);
+    --bar-bg:rgba(8,12,32,.86);
+    --toast-bg:#f5edd9; --toast-ink:#1c1630;
+  }
+}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  margin:0; min-height:100vh; overflow-x:hidden; position:relative;
+  font-family:Pretendard,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif;
+  font-size:16px; line-height:1.6; color:var(--ink); background:var(--bg);
+  -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:transparent;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+  background:
+    radial-gradient(60% 38% at 82% 4%, var(--halo), transparent 72%),
+    radial-gradient(1.5px 1.5px at 8% 6%, var(--star) 50%, transparent 52%),
+    radial-gradient(1px 1px at 22% 14%, var(--star) 50%, transparent 52%),
+    radial-gradient(1.7px 1.7px at 36% 5%, var(--star) 50%, transparent 52%),
+    radial-gradient(1px 1px at 52% 11%, var(--star) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 67% 4%, var(--star) 50%, transparent 52%),
+    radial-gradient(1px 1px at 88% 13%, var(--star) 50%, transparent 52%),
+    radial-gradient(1.2px 1.2px at 95% 26%, var(--star) 50%, transparent 52%),
+    radial-gradient(1px 1px at 4% 30%, var(--star) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 15% 44%, var(--star) 50%, transparent 52%),
+    radial-gradient(1px 1px at 91% 48%, var(--star) 50%, transparent 52%),
+    radial-gradient(1.3px 1.3px at 30% 66%, var(--star) 50%, transparent 52%),
+    radial-gradient(1px 1px at 84% 74%, var(--star) 50%, transparent 52%),
+    radial-gradient(1.2px 1.2px at 6% 82%, var(--star) 50%, transparent 52%),
+    radial-gradient(1px 1px at 72% 92%, var(--star) 50%, transparent 52%),
+    radial-gradient(1px 1px at 46% 86%, var(--star) 50%, transparent 52%),
+    radial-gradient(1.3px 1.3px at 24% 96%, var(--star) 50%, transparent 52%),
+    linear-gradient(180deg, var(--bg2) 0%, var(--bg) 34%, var(--bg) 100%);
+}
+h1,h2,h3,p,blockquote,fieldset{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none !important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+
+.app{
+  max-width:860px; margin:0 auto; position:relative;
+  padding:calc(14px + env(safe-area-inset-top)) 16px calc(104px + env(safe-area-inset-bottom));
+}
+.masthead{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; padding:2px 2px 0}
+.brand{display:flex; align-items:center; gap:10px; min-width:0}
+.brand-mark{width:36px; height:36px; flex:0 0 36px; color:var(--gold)}
+.brand h1{font-family:Hahmlet,'Noto Serif KR',Georgia,serif; font-size:21px; font-weight:700; letter-spacing:.03em; line-height:1.15}
+.today-line{margin-top:2px; font-size:12.5px; color:var(--soft); letter-spacing:.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+
+.eyebrow{font-size:11.5px; font-weight:700; letter-spacing:.16em; color:var(--gold); margin:0 0 5px}
+.center{text-align:center}
+.view-title{font-family:Hahmlet,'Noto Serif KR',Georgia,serif; font-size:23px; font-weight:700; line-height:1.4; letter-spacing:.01em; margin:0 0 8px; word-break:keep-all}
+.view-sub{font-size:14px; color:var(--soft); line-height:1.65; max-width:320px; margin:0 auto; word-break:keep-all}
+.fineprint{font-size:11.5px; line-height:1.55; color:var(--muted); margin-top:16px; text-align:center; word-break:keep-all}
+
+/* ---------- 운세 ---------- */
+.score-card{
+  display:flex; align-items:center; gap:14px; padding:18px 16px;
+  border-radius:24px; background:linear-gradient(158deg, var(--card) 0%, var(--card-2) 100%);
+  border:1px solid var(--line); box-shadow:var(--shadow); position:relative; overflow:hidden;
+}
+.score-card::after{
+  content:""; position:absolute; right:-36px; top:-44px; width:150px; height:150px; border-radius:50%;
+  border:1px solid var(--line); opacity:.55; pointer-events:none;
+}
+.score-ring{position:relative; width:128px; height:128px; flex:0 0 128px}
+.score-ring svg{display:block; width:100%; height:100%}
+.ring-bg{fill:none; stroke:var(--line-strong); stroke-width:6; opacity:.55}
+.ring-fg{fill:none; stroke:var(--gold); stroke-width:8; stroke-linecap:round; transform:rotate(-90deg); transform-origin:90px 90px;
+  transition:stroke-dashoffset 1.15s cubic-bezier(.2,.7,.2,1); filter:drop-shadow(0 0 5px var(--glow))}
+.score-center{position:absolute; inset:0; display:flex; align-items:baseline; justify-content:center; padding-top:37px}
+.score-num{font-family:'Bodoni Moda','Times New Roman',Georgia,serif; font-size:46px; font-weight:700; line-height:1; letter-spacing:-.01em; font-variant-numeric:tabular-nums; color:var(--ink)}
+.score-unit{font-size:13px; color:var(--soft); margin-left:3px; font-weight:600}
+.score-copy{flex:1; min-width:0}
+.score-title{font-family:Hahmlet,'Noto Serif KR',Georgia,serif; font-size:20px; font-weight:700; line-height:1.38; margin-bottom:6px; word-break:keep-all}
+.score-desc{font-size:13px; line-height:1.6; color:var(--soft); word-break:keep-all}
+
+.cats{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px}
+.cat-card{padding:13px 13px 12px; border-radius:18px; background:var(--card); border:1px solid var(--line); box-shadow:var(--shadow-sm)}
+.cat-head{display:flex; align-items:center; gap:6px; margin-bottom:5px; flex-wrap:wrap}
+.cat-icon{display:inline-flex; width:22px; height:22px; color:var(--gold)}
+.cat-icon svg{width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+.cat-head h3{font-family:Hahmlet,'Noto Serif KR',Georgia,serif; font-size:15px; font-weight:700; line-height:1.2}
+.cat-stars{display:inline-flex; gap:2px; margin-left:auto}
+.star{width:13px; height:13px; fill:var(--line-strong); stroke:none; flex:0 0 13px}
+.star.on{fill:var(--gold)}
+.cat-card p{font-size:12.8px; line-height:1.58; color:var(--soft); word-break:keep-all}
+
+.lucky{margin-top:16px}
+.sec-title{display:flex; align-items:center; gap:10px; font-family:Hahmlet,'Noto Serif KR',Georgia,serif; font-size:16px; font-weight:700; margin:0 2px 9px}
+.sec-title::after{content:""; flex:1; height:1px; background:linear-gradient(90deg, var(--line-strong), transparent)}
+.lucky-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:9px}
+.lucky-tile{
+  display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:5px; text-align:center;
+  min-height:112px; padding:12px 6px 11px; border-radius:18px; background:var(--card); border:1px solid var(--line); box-shadow:var(--shadow-sm);
+}
+.lucky-k{font-size:11px; letter-spacing:.08em; color:var(--muted); font-weight:600}
+.lucky-tile strong{font-family:Hahmlet,'Noto Serif KR',Georgia,serif; font-size:14px; font-weight:700; line-height:1.35; word-break:keep-all}
+.swatch{width:28px; height:28px; border-radius:50%; border:2px solid var(--line-strong); box-shadow:inset 0 2px 4px rgba(255,255,255,.4), 0 3px 8px rgba(0,0,0,.18); margin:2px 0 1px}
+.lucky-ico{width:28px; height:28px; color:var(--gold); margin:2px 0 1px}
+.lucky-ico svg{display:block; width:100%; height:100%; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+.advice{
+  margin-top:10px; padding:14px 16px 14px 18px; border-radius:18px; background:var(--gold-soft);
+  border:1px solid var(--line); position:relative;
+}
+.advice::before{content:""; position:absolute; left:0; top:14px; bottom:14px; width:3px; border-radius:3px; background:var(--gold)}
+.advice-k{display:block; font-size:11px; font-weight:700; letter-spacing:.14em; color:var(--gold); margin-bottom:4px}
+.advice p{font-family:Hahmlet,'Noto Serif KR',Georgia,serif; font-size:16.5px; line-height:1.6; font-weight:600; word-break:keep-all}
+
+.profile-row{
+  display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:14px; padding:8px 8px 8px 14px;
+  border-radius:16px; border:1px dashed var(--line-strong); font-size:12.5px; color:var(--soft);
+}
+.profile-info{min-width:0; word-break:keep-all}
+
+/* ---------- 온보딩 ---------- */
+.onboard{
+  padding:20px 18px 20px; border-radius:24px; text-align:center; position:relative; overflow:hidden;
+  background:linear-gradient(165deg, var(--card) 0%, var(--card-2) 100%); border:1px solid var(--line); box-shadow:var(--shadow);
+}
+.onboard-art{display:block; width:200px; max-width:70%; height:auto; margin:0 auto 4px; color:var(--gold)}
+.onboard-title{font-family:Hahmlet,'Noto Serif KR',Georgia,serif; font-size:21px; font-weight:700; line-height:1.42; letter-spacing:.01em; margin-bottom:8px; word-break:keep-all}
+.onboard-sub{font-size:13.5px; line-height:1.65; color:var(--soft); max-width:280px; margin:0 auto; word-break:keep-all}
+.onboard form{margin-top:18px; text-align:left}
+.onboard fieldset{border:0; padding:0; margin:0}
+.field-label{display:block; font-size:12px; font-weight:700; letter-spacing:.1em; color:var(--gold); margin-bottom:7px; padding:0}
+#birth-date{
+  width:100%; height:52px; padding:0 14px; border-radius:14px; border:1.5px solid var(--line-strong);
+  background:var(--field); color:var(--ink); font-size:16px; font-weight:600; letter-spacing:.02em;
+  appearance:none; -webkit-appearance:none; outline:none;
+}
+#birth-date:focus-visible{border-color:var(--gold); box-shadow:0 0 0 3px var(--gold-soft)}
+.or-line{display:flex; align-items:center; gap:10px; margin:14px 0 10px; font-size:11.5px; color:var(--muted); letter-spacing:.04em}
+.or-line::before,.or-line::after{content:""; flex:1; height:1px; background:var(--line)}
+.zod-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:7px}
+.zod{
+  min-height:46px; padding:4px 2px; border-radius:12px; border:1.5px solid var(--line-strong);
+  background:transparent; color:var(--ink); font-size:13.5px; font-weight:600; letter-spacing:.01em;
+  transition:border-color .15s, background .15s, transform .1s;
+}
+.zod:active{transform:scale(.96)}
+.zod.on{border-color:var(--gold); background:var(--gold-soft); color:var(--gold); box-shadow:inset 0 0 0 1px var(--gold)}
+.form-error{margin-top:9px; font-size:13px; font-weight:600; color:var(--accent)}
+.privacy-note{margin-top:12px; font-size:11.5px; line-height:1.55; color:var(--muted); word-break:keep-all}
+
+/* ---------- 버튼 ---------- */
+.btn{
+  appearance:none; -webkit-appearance:none; border:1px solid transparent; border-radius:999px;
+  min-height:48px; padding:0 22px; display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  font-size:15px; font-weight:700; letter-spacing:.01em; line-height:1.2; text-align:center;
+  transition:transform .12s ease, filter .2s ease, background .2s ease; user-select:none;
+}
+.btn:active{transform:scale(.965)}
+.btn:focus-visible{outline:2px solid var(--gold-bright); outline-offset:2px}
+.btn.gold{
+  background:linear-gradient(180deg,#f0d590 0%,#d4a94c 100%); color:#1c1630;
+  box-shadow:0 6px 18px rgba(170,130,45,.3), inset 0 1px 0 rgba(255,255,255,.5), inset 0 -1px 0 rgba(120,86,20,.35);
+}
+.btn.gold:active{filter:brightness(.96)}
+.btn.outline{background:transparent; border-color:var(--gold); color:var(--gold)}
+.btn.outline:active{background:var(--gold-soft)}
+.btn.ghost{background:transparent; border-color:var(--line-strong); color:var(--ink)}
+.btn.ghost:active{background:var(--gold-soft)}
+.btn.danger{background:var(--danger); color:var(--danger-ink); border-color:transparent}
+.btn.sm{min-height:44px; padding:0 16px; font-size:13.5px}
+.btn.wide{width:100%; margin-top:14px}
+.btn[disabled]{opacity:.48; pointer-events:none}
+.link-btn{
+  display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 14px; margin-top:6px;
+  border:0; background:none; color:var(--gold); font-size:13.5px; font-weight:700; text-decoration:underline; text-underline-offset:3px;
+}
+
+/* ---------- 타로 ---------- */
+.tarot-spread,.tarot-result,.numbers-view,.vault,.vault-empty{max-width:600px; margin-left:auto; margin-right:auto}
+.tarot-spread{text-align:center; padding-top:4px}
+.spread{display:grid; grid-template-columns:repeat(5,1fr); gap:7px; align-items:end; margin:30px 0 16px; padding:6px 2px 2px; perspective:900px}
+.pick{
+  display:block; background:none; border:0; padding:0; margin:0; min-width:44px; min-height:44px;
+  transform-origin:50% 92%; transition:transform .28s cubic-bezier(.2,.7,.2,1); border-radius:10px;
+}
+.pick:nth-child(1){transform:rotate(-7deg) translateY(13px)}
+.pick:nth-child(2){transform:rotate(-3.5deg) translateY(5px)}
+.pick:nth-child(3){transform:translateY(0)}
+.pick:nth-child(4){transform:rotate(3.5deg) translateY(5px)}
+.pick:nth-child(5){transform:rotate(7deg) translateY(13px)}
+.pick:hover,.pick:focus-visible{transform:translateY(-9px) rotate(0deg)}
+.pick:active{transform:translateY(-3px) scale(.96)}
+.pick:focus-visible{outline:2px solid var(--gold-bright); outline-offset:3px}
+.pick .tcard{display:block; width:100%; aspect-ratio:5/7; border-radius:9px}
+.spread-hint{font-size:12px; color:var(--muted); margin-top:4px}
+
+.tcard{position:relative; perspective:1000px; --tg:#e6bd63; --tg-ink:#0b1230; color:var(--tg); border-radius:12px}
+.tcard-inner{position:absolute; inset:0; transform-style:preserve-3d; transform:rotateY(0deg); transition:transform .95s cubic-bezier(.25,.75,.2,1)}
+.tcard-face{position:absolute; inset:0; border-radius:inherit; overflow:hidden; backface-visibility:hidden; -webkit-backface-visibility:hidden}
+.tcard-back{
+  transform:rotateY(180deg);
+  background:radial-gradient(120% 90% at 50% 28%, #1f2b5e 0%, #111a40 55%, #070b22 100%);
+  border:1px solid rgba(230,189,99,.6);
+  box-shadow:inset 0 0 0 2px #0a1029, inset 0 0 0 3px rgba(230,189,99,.32), 0 8px 20px rgba(0,0,0,.38);
+}
+.tcard-back svg{position:absolute; inset:0; width:100%; height:100%; padding:3px; display:block; color:var(--tg)}
+.tcard-front{
+  background:radial-gradient(130% 85% at 50% 0%, #212d64 0%, #111a40 55%, #070b22 100%);
+  border:1px solid rgba(230,189,99,.68);
+  box-shadow:0 18px 44px rgba(0,0,0,.48), 0 0 0 1px rgba(0,0,0,.45), 0 0 34px rgba(230,189,99,.1);
+}
+.tcard-front::before{
+  content:""; position:absolute; inset:0; pointer-events:none; opacity:.85;
+  background:
+    radial-gradient(1px 1px at 16% 12%, rgba(246,236,210,.85) 50%, transparent 52%),
+    radial-gradient(1.3px 1.3px at 82% 9%, rgba(246,236,210,.7) 50%, transparent 52%),
+    radial-gradient(1px 1px at 90% 24%, rgba(246,236,210,.55) 50%, transparent 52%),
+    radial-gradient(1px 1px at 8% 36%, rgba(246,236,210,.5) 50%, transparent 52%),
+    radial-gradient(1.2px 1.2px at 24% 80%, rgba(246,236,210,.45) 50%, transparent 52%),
+    radial-gradient(1px 1px at 78% 86%, rgba(246,236,210,.55) 50%, transparent 52%),
+    radial-gradient(1px 1px at 92% 68%, rgba(246,236,210,.45) 50%, transparent 52%),
+    radial-gradient(1px 1px at 10% 62%, rgba(246,236,210,.4) 50%, transparent 52%);
+}
+.card-frame{
+  position:absolute; inset:6px; border:1px solid rgba(230,189,99,.42); border-radius:7px;
+  display:flex; flex-direction:column; align-items:center; justify-content:space-between;
+  padding:7px 5px 6px; color:var(--tg); z-index:1;
+}
+.card-roman{font-family:'Bodoni Moda','Times New Roman',Georgia,serif; font-size:12.5px; letter-spacing:.2em; line-height:1; opacity:.92}
+.card-art{display:block; flex:1; width:100%; min-height:0; color:var(--tg); padding:2px 0}
+.flip-art{transform:rotate(180deg)}
+.card-name{font-family:Hahmlet,'Noto Serif KR',Georgia,serif; font-size:14.5px; font-weight:700; letter-spacing:.14em; line-height:1.1; padding-left:.14em}
+
+.tcard.back-only .tcard-inner{transform:rotateY(180deg)}
+.tcard.start-back .tcard-inner{transform:rotateY(180deg)}
+
+.card-stage{display:flex; justify-content:center; padding:12px 0 12px; perspective:1200px}
+.tcard.big{width:min(64vw,232px); aspect-ratio:5/7; border-radius:16px}
+.tcard.big .card-frame{inset:8px; padding:10px 8px 9px; border-radius:10px}
+.tcard.big .card-roman{font-size:14px}
+.tcard.big .card-name{font-size:17px}
+
+.result-head{display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap; margin-top:2px}
+.card-numeral{font-family:'Bodoni Moda','Times New Roman',Georgia,serif; font-size:14px; letter-spacing:.12em; color:var(--gold); font-weight:700}
+.result-name{font-family:Hahmlet,'Noto Serif KR',Georgia,serif; font-size:26px; font-weight:700; line-height:1.25; letter-spacing:.02em}
+.dir-pill{
+  display:inline-flex; align-items:center; font-size:11.5px; font-weight:700; letter-spacing:.04em;
+  padding:3px 9px; border-radius:999px; border:1px solid currentColor; line-height:1.35; white-space:nowrap;
+}
+.dir-pill.up{color:var(--gold)}
+.dir-pill.rev{color:var(--accent)}
+.dir-pill.sm{font-size:10.5px; padding:1px 7px}
+.result-en{font-family:'Bodoni Moda','Times New Roman',Georgia,serif; font-size:12px; letter-spacing:.16em; color:var(--muted); text-transform:uppercase; margin:3px 0 10px; text-align:center}
+.kw-row{display:flex; justify-content:center; gap:6px; flex-wrap:wrap; margin-bottom:14px}
+.kw{font-size:12px; font-weight:600; padding:4px 11px; border-radius:999px; background:var(--gold-soft); color:var(--gold); border:1px solid var(--line)}
+.msg-card{text-align:left; padding:16px 17px 15px; border-radius:20px; background:var(--card); border:1px solid var(--line); box-shadow:var(--shadow-sm); margin-bottom:10px}
+.msg-text{font-family:Hahmlet,'Noto Serif KR',Georgia,serif; font-size:17px; font-weight:600; line-height:1.72; color:var(--ink); word-break:keep-all}
+.tip-card{display:flex; gap:11px; align-items:flex-start; text-align:left; padding:14px 16px; border-radius:20px; background:var(--gold-soft); border:1px solid var(--line)}
+.tip-mark{flex:0 0 20px; width:20px; height:20px; margin-top:2px; color:var(--gold); fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round}
+.tip-card p:last-child{font-size:14.5px; line-height:1.62; font-weight:500; word-break:keep-all}
+.next-note{font-size:12.5px; color:var(--muted); margin:14px 0 10px; word-break:keep-all; text-align:center}
+.row-actions{display:flex; gap:8px; justify-content:center; flex-wrap:wrap}
+
+/* ---------- 행운 번호 ---------- */
+.numbers-view{text-align:center; padding-top:4px}
+.ball-panel{margin:30px 0 20px; min-height:92px; display:flex; align-items:center; justify-content:center}
+.ball-line{display:flex; align-items:center; justify-content:center; gap:5px; flex-wrap:nowrap}
+.ball{
+  width:clamp(34px,10.2vw,44px); height:clamp(34px,10.2vw,44px); flex:0 0 auto; border-radius:50%;
+  display:inline-flex; align-items:center; justify-content:center;
+  background:radial-gradient(circle at 34% 26%, #fffaf0 0%, #f4e8c9 46%, #d8c38b 100%);
+  border:2px solid #b58a33; color:#211a3a;
+  font-family:'Bodoni Moda','Times New Roman',Georgia,serif; font-weight:700; font-size:clamp(15px,4.6vw,20px);
+  line-height:1; font-variant-numeric:tabular-nums;
+  box-shadow:0 5px 12px rgba(0,0,0,.26), inset 0 -3px 5px rgba(110,82,26,.26), inset 0 2px 2px rgba(255,255,255,.72);
+}
+.ball.bonus{border-color:#9c4a5d; background:radial-gradient(circle at 34% 26%, #fff6f2 0%, #f1dcd2 46%, #d2a99a 100%)}
+.ball.empty{background:transparent; border:1.5px dashed var(--line-strong); color:var(--muted); box-shadow:none; font-family:inherit; font-weight:600}
+.ball.plus,.ball-line .plus{
+  width:auto; height:auto; border:0; background:none; box-shadow:none; color:var(--gold);
+  font-family:Pretendard,sans-serif; font-size:17px; font-weight:700; padding:0 1px; flex:0 0 auto;
+}
+.ball.pop{animation:ball-pop .46s cubic-bezier(.2,.8,.3,1.25) both}
+.ball.rolling{filter:blur(.4px); animation:ball-shake .12s linear infinite}
+@keyframes ball-pop{0%{transform:scale(.35) translateY(8px); opacity:0} 70%{transform:scale(1.12) translateY(-2px); opacity:1} 100%{transform:scale(1); opacity:1}}
+@keyframes ball-shake{0%{transform:translateY(-2px)} 50%{transform:translateY(2px)} 100%{transform:translateY(-2px)}}
+.num-actions{display:flex; gap:10px; justify-content:center; flex-wrap:wrap}
+.num-actions .btn{min-width:132px; flex:0 1 auto}
+.saved-link{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px; margin-top:18px; min-height:48px; padding:0 18px;
+  border-radius:16px; border:1px solid var(--line); background:var(--card); color:var(--ink);
+  font-size:13.5px; font-weight:600; box-shadow:var(--shadow-sm); max-width:100%;
+}
+.saved-link strong{font-family:'Bodoni Moda',Georgia,serif; color:var(--gold); font-size:16px; font-weight:700}
+.saved-link svg{width:18px; height:18px; flex:0 0 18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; color:var(--gold)}
+.num-note{margin-top:20px; font-size:13px; line-height:1.65; color:var(--soft); text-align:left; padding:13px 15px; border-radius:16px; border:1px dashed var(--line-strong); word-break:keep-all}
+.num-note b{color:var(--gold); font-weight:700}
+
+/* ---------- 보관함 ---------- */
+.vault-head{padding:2px 2px 0}
+.vault-head .view-sub{margin-left:0}
+.vault-group{margin-top:18px}
+.vault-date{display:flex; align-items:center; gap:8px; margin:0 2px 8px; font-family:Hahmlet,'Noto Serif KR',Georgia,serif; font-size:16px; font-weight:700; letter-spacing:.01em}
+.today-chip{font-family:Pretendard,sans-serif; font-size:10.5px; font-weight:700; letter-spacing:.02em; color:#1c1630; background:var(--gold); padding:2px 8px; border-radius:999px; line-height:1.5}
+.rec-wrap{margin-bottom:8px}
+.rec{
+  display:flex; gap:11px; align-items:center; padding:12px; border-radius:18px; text-align:left;
+  background:var(--card); border:1px solid var(--line); box-shadow:var(--shadow-sm);
+}
+.rec.num-rec{align-items:center}
+.mini-card{
+  flex:0 0 50px; width:50px; aspect-ratio:5/7; border-radius:7px; padding:4px; overflow:hidden; color:#e6bd63;
+  background:radial-gradient(120% 90% at 50% 20%, #212d64 0%, #0c1334 72%);
+  border:1px solid rgba(230,189,99,.62); box-shadow:0 4px 10px rgba(0,0,0,.28);
+}
+.mini-card svg{display:block; width:100%; height:100%}
+.mini-card.rev svg{transform:rotate(180deg)}
+.rec-body{flex:1; min-width:0}
+.rec-top{display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:2px}
+.rec-kind{font-size:10.5px; font-weight:700; letter-spacing:.12em; color:var(--gold)}
+.rec-title{font-family:Hahmlet,'Noto Serif KR',Georgia,serif; font-size:16px; font-weight:700; line-height:1.3}
+.rec-sub{font-size:11.5px; color:var(--muted)}
+.rec-msg{font-size:12.8px; line-height:1.55; color:var(--soft); word-break:keep-all}
+.rec-tip{margin-top:4px; font-size:12px; line-height:1.5; color:var(--gold); font-weight:600; word-break:keep-all}
+.rec .ball-line{margin-top:6px; justify-content:flex-start; gap:4px; flex-wrap:wrap}
+.ball.sm{width:30px; height:30px; font-size:13px; border-width:1.5px; box-shadow:0 3px 7px rgba(0,0,0,.22), inset 0 -2px 3px rgba(110,82,26,.24), inset 0 1px 1px rgba(255,255,255,.65)}
+.icon-btn{
+  flex:0 0 44px; width:44px; height:44px; border-radius:13px; border:1px solid var(--line); background:transparent;
+  color:var(--soft); display:inline-flex; align-items:center; justify-content:center; transition:background .15s, color .15s;
+}
+.icon-btn:active{background:var(--gold-soft); color:var(--accent)}
+.icon-btn svg{width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+.confirm-bar{
+  display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; text-align:left;
+  margin-top:6px; padding:10px 12px; border-radius:14px; background:var(--accent-soft); border:1px solid var(--accent-line);
+  font-size:12.8px; font-weight:600; color:var(--ink); width:100%;
+}
+.confirm-btns{display:flex; gap:6px; flex-wrap:wrap}
+.vault-empty{
+  text-align:center; padding:30px 18px 26px; margin-top:6px; border-radius:24px;
+  background:linear-gradient(165deg, var(--card) 0%, var(--card-2) 100%); border:1px dashed var(--line-strong);
+}
+.empty-moon{width:58px; height:58px; margin:14px auto 12px; color:var(--gold)}
+.empty-moon path{fill:currentColor; fill-opacity:.16; stroke:currentColor; stroke-width:1.6; stroke-linejoin:round}
+
+/* ---------- 탭바 / 토스트 ---------- */
+.tabbar{
+  position:fixed; left:0; right:0; bottom:0; z-index:40; display:flex; justify-content:center; gap:2px;
+  padding:5px 8px env(safe-area-inset-bottom); background:var(--bar-bg);
+  -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); border-top:1px solid var(--line);
+}
+.tab{
+  position:relative; flex:1; max-width:170px; min-height:54px; padding:6px 4px 5px; border:0; background:none; border-radius:16px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  color:var(--muted); font-size:11.5px; font-weight:700; letter-spacing:.02em; transition:color .15s, transform .1s;
+}
+.tab svg{width:23px; height:23px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+.tab:active{transform:scale(.95)}
+.tab.is-active{color:var(--gold)}
+.tab.is-active::before{content:""; position:absolute; top:6px; width:16px; height:2.5px; border-radius:2px; background:var(--gold)}
+.tab:focus-visible{outline:2px solid var(--gold-bright); outline-offset:-2px}
+.tab .badge{
+  position:absolute; top:4px; left:calc(50% + 7px); min-width:16px; height:16px; padding:0 4px; border-radius:8px;
+  background:var(--gold); color:#1c1630; font-size:10px; font-weight:700; line-height:16px; text-align:center;
+  font-variant-numeric:tabular-nums;
+}
+#toast{
+  position:fixed; left:50%; bottom:calc(86px + env(safe-area-inset-bottom)); z-index:60;
+  transform:translate(-50%, 10px); max-width:calc(100vw - 32px); padding:10px 18px; border-radius:999px;
+  background:var(--toast-bg); color:var(--toast-ink); font-size:13px; font-weight:600; text-align:center;
+  opacity:0; pointer-events:none; transition:opacity .25s ease, transform .25s ease; box-shadow:0 10px 26px rgba(0,0,0,.32);
+}
+#toast.show{opacity:1; transform:translate(-50%, 0)}
+
+/* ---------- 앱 안내 푸터(구글 플레이 심사 고지) ---------- */
+.app-footer{margin:26px 0 2px; padding:16px 14px 12px; border-top:1px solid var(--line); font-size:11.5px; line-height:1.65; color:var(--muted); text-align:center; word-break:keep-all}
+.app-footer .foot-brand{font-family:Hahmlet,'Noto Serif KR',Georgia,serif; font-size:13px; font-weight:700; color:var(--soft); letter-spacing:.02em; margin:0 0 6px}
+.app-footer p{margin:4px 0}
+.app-footer a{color:var(--gold); text-decoration:underline; text-underline-offset:2px}
+.app-footer .foot-links{margin-top:8px; display:flex; gap:6px 14px; justify-content:center; flex-wrap:wrap}
+.notice-box{margin-top:14px; padding:12px 14px; border-radius:14px; border:1px solid var(--line); background:var(--gold-soft); font-size:11.5px; line-height:1.6; color:var(--soft); text-align:left; word-break:keep-all}
+.notice-box strong{color:var(--gold); font-weight:700; margin-right:4px}
+.notice-box p{margin:0}
+.notice-box p + p{margin-top:2px}
+
+@media (min-width:760px){
+  .app{padding-left:24px; padding-right:24px}
+  .cats{grid-template-columns:repeat(4,1fr)}
+  .score-card{padding:22px 26px; gap:24px}
+  .score-ring{width:146px; height:146px; flex-basis:146px}
+  .score-center{padding-top:43px}
+  .score-num{font-size:54px}
+  .score-title{font-size:23px}
+  .score-desc{font-size:14px}
+  .lucky-tile{min-height:104px}
+  .tabbar{padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important; animation-delay:0ms !important; transition-duration:.001ms !important}
+}
+</style>
+</head>
+<body>
+
+<!-- ───────── 별자리 아이콘 & 타로 22장 삽화 (모두 이 파일 안에 포함) ───────── -->
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5 6.1 20.6l1.2-6.5L2.5 9.5l6.6-.9z"/></symbol>
+  <symbol id="i-fortune" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.2 5.2l2.1 2.1M16.7 16.7l2.1 2.1M18.8 5.2l-2.1 2.1M7.3 16.7l-2.1 2.1"/></symbol>
+  <symbol id="i-tarot" viewBox="0 0 24 24"><rect x="8" y="3.5" width="11" height="15" rx="2"/><path d="M5 7v10.5A2.5 2.5 0 0 0 7.5 20H16"/><circle cx="13.5" cy="11" r="2.6"/><path d="M13.5 7.6v1M13.5 13.4v1M10.1 11h1M15.9 11h1"/></symbol>
+  <symbol id="i-numbers" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.4l1.4 3.1 3.4.4-2.5 2.2.6 3.3L12 14.8l-2.9 1.6.6-3.3-2.5-2.2 3.4-.4z"/></symbol>
+  <symbol id="i-vault" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="4.6" rx="1.5"/><path d="M5.2 8.6V19a1.6 1.6 0 0 0 1.6 1.6h10.4a1.6 1.6 0 0 0 1.6-1.6V8.6"/><path d="M10 13.2h4"/></symbol>
+  <symbol id="i-wealth" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><rect x="9.8" y="9.8" width="4.4" height="4.4" rx=".7"/></symbol>
+  <symbol id="i-love" viewBox="0 0 24 24"><path d="M12 20.2S4.8 15.7 4.8 10.4A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.2 2.8c0 5.3-7.2 9.8-7.2 9.8z"/></symbol>
+  <symbol id="i-work" viewBox="0 0 24 24"><rect x="3.4" y="7.4" width="17.2" height="12.2" rx="2.6"/><path d="M9 7.4V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.4M3.4 12.6h17.2"/></symbol>
+  <symbol id="i-health" viewBox="0 0 24 24"><path d="M2.8 12.4h4.1l2.2-5.6 4.2 10.8 2.1-5.2h5.8"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.2V12l3.2 2"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><path d="M16 4.5v4M16 23.5v4M4.5 16h4M23.5 16h4"/><path d="M20.5 11.5l-3 6.5-6.5 3 3-6.5z"/></symbol>
+  <symbol id="i-tip" viewBox="0 0 24 24"><path d="M12 2.8l2.1 7.1 7.1 2.1-7.1 2.1-2.1 7.1-2.1-7.1L2.8 12l7.1-2.1z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.2 7V5.2a1 1 0 0 1 1-1h3.6a1 1 0 0 1 1 1V7M6.8 7l.8 12a1.6 1.6 0 0 0 1.6 1.5h5.6a1.6 1.6 0 0 0 1.6-1.5l.8-12M10 11v5.6M14 11v5.6"/></symbol>
+
+  <!-- 0 바보 -->
+  <symbol id="arc-0" viewBox="0 0 200 280"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M28 238h144"/>
+    <circle cx="150" cy="56" r="15"/>
+    <path d="M150 30v-8M150 90v-6M124 56h-8M182 56h-6M132 38l-6-6M174 38l-5-5M132 74l-6 6M174 74l-5 5"/>
+    <circle cx="96" cy="116" r="12"/>
+    <path d="M96 132c-16 18-24 52-28 86h58c-6-38-12-66-30-86z" fill="currentColor" fill-opacity=".16"/>
+    <path d="M108 152l32-16"/>
+    <path d="M148 100L132 228"/>
+    <circle cx="150" cy="98" r="9" fill="currentColor" fill-opacity=".18"/>
+    <path d="M62 208l6-8 6 8M118 210l5-7 5 7"/>
+  </g></symbol>
+  <!-- 1 마법사 -->
+  <symbol id="arc-1" viewBox="0 0 200 280"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M78 58c0-14 16-14 22 0 6 14 22 14 22 0 0-14-16-14-22 0-6 14-22 14-22 0z"/>
+    <circle cx="100" cy="96" r="12"/>
+    <path d="M100 110l-26 104h52z" fill="currentColor" fill-opacity=".16"/>
+    <path d="M84 142L58 108l-8-14"/>
+    <path d="M48 88l3 6 6 3-6 3-3 6-3-6-6-3 6-3z" fill="currentColor" stroke="none"/>
+    <path d="M116 142l22 30"/>
+    <path d="M140 174l3 6 6 3-6 3-3 6-3-6-6-3 6-3z" fill="currentColor" stroke="none"/>
+    <path d="M44 214h112"/>
+    <circle cx="64" cy="203" r="7"/>
+    <path d="M82 194h12v6a6 6 0 0 1-12 0zM88 206v8M82 214h12"/>
+    <path d="M118 194v20M113 214h10"/>
+    <circle cx="142" cy="203" r="7"/>
+    <path d="M142 199l1.5 3 3 1.5-3 1.5-1.5 3-1.5-3-3-1.5 3-1.5z" fill="currentColor" stroke="none"/>
+  </g></symbol>
+  <!-- 2 여사제 -->
+  <symbol id="arc-2" viewBox="0 0 200 280"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="30" y="76" width="20" height="164" rx="2"/>
+    <path d="M24 76h32M24 240h32M37 84v148M43 84v148"/>
+    <rect x="150" y="76" width="20" height="164" rx="2"/>
+    <path d="M144 76h32M144 240h32M157 84v148M163 84v148"/>
+    <path d="M50 76Q100 104 150 76"/>
+    <circle cx="76" cy="90" r="3" fill="currentColor" stroke="none"/><circle cx="100" cy="95" r="3" fill="currentColor" stroke="none"/><circle cx="124" cy="90" r="3" fill="currentColor" stroke="none"/>
+    <path d="M100 36A14 14 0 1 0 100 64A20 20 0 0 1 100 36Z" fill="currentColor" fill-opacity=".85"/>
+    <circle cx="100" cy="124" r="12"/>
+    <path d="M84 114c2-12 10-14 16-6 6-8 14-6 16 6"/>
+    <path d="M100 138c-22 18-36 62-40 100h80c-4-38-18-82-40-100z" fill="currentColor" fill-opacity=".16"/>
+    <rect x="88" y="186" width="24" height="30" rx="2"/>
+    <path d="M93 196h14M93 204h14"/>
+    <path d="M100 222A16 16 0 1 0 100 250A22 22 0 0 1 100 222Z" fill="currentColor" fill-opacity=".85"/>
+  </g></symbol>
+  <!-- 3 여황제 -->
+  <symbol id="arc-3" viewBox="0 0 200 280"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M76 80L84 58L100 72L116 58L124 80Z" fill="currentColor" fill-opacity=".2"/>
+    <circle cx="84" cy="50" r="2.5" fill="currentColor" stroke="none"/><circle cx="100" cy="44" r="3" fill="currentColor" stroke="none"/><circle cx="116" cy="50" r="2.5" fill="currentColor" stroke="none"/>
+    <circle cx="100" cy="98" r="12"/>
+    <path d="M100 112c-22 30-38 80-46 124h92c-8-44-24-94-46-124z" fill="currentColor" fill-opacity=".16"/>
+    <path d="M100 200c-14-14-26-22-26-34a13 13 0 0 1 26-8 13 13 0 0 1 26 8c0 12-12 20-26 34z" fill="currentColor" fill-opacity=".18"/>
+    <circle cx="100" cy="172" r="5"/><path d="M100 177v12M95 183h10"/>
+    <path d="M40 238c0-30 4-58 14-76"/>
+    <circle cx="43" cy="210" r="2.5" fill="currentColor" stroke="none"/><circle cx="45" cy="194" r="2.5" fill="currentColor" stroke="none"/><circle cx="49" cy="180" r="2.5" fill="currentColor" stroke="none"/><circle cx="55" cy="168" r="2.5" fill="currentColor" stroke="none"/>
+    <path d="M160 238c0-30-4-58-14-76"/>
+    <circle cx="157" cy="210" r="2.5" fill="currentColor" stroke="none"/><circle cx="155" cy="194" r="2.5" fill="currentColor" stroke="none"/><circle cx="151" cy="180" r="2.5" fill="currentColor" stroke="none"/><circle cx="145" cy="168" r="2.5" fill="currentColor" stroke="none"/>
+  </g></symbol>
+  <!-- 4 황제 -->
+  <symbol id="arc-4" viewBox="0 0 200 280"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="46" y="82" width="108" height="158" rx="10"/>
+    <rect x="58" y="94" width="84" height="134" rx="6"/>
+    <path d="M46 98c-14-2-22-14-14-24 8-8 20 0 16 12M154 98c14-2 22-14 14-24-8-8-20 0-16 12"/>
+    <circle cx="100" cy="122" r="13"/>
+    <path d="M88 112h24"/>
+    <path d="M90 135l10 24 10-24" fill="currentColor" fill-opacity=".18"/>
+    <path d="M100 138c-24 12-36 50-38 94h76c-2-44-14-82-38-94z" fill="currentColor" fill-opacity=".16"/>
+    <path d="M144 148v88"/>
+    <circle cx="144" cy="144" r="8"/>
+    <path d="M134 154h20"/>
+    <circle cx="58" cy="192" r="9"/>
+    <path d="M58 188v8M54 192h8"/>
+    <path d="M40 240h120"/>
+  </g></symbol>
+  <!-- 5 교황 -->
+  <symbol id="arc-5" viewBox="0 0 200 280"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M100 36v10M94 41h12"/>
+    <rect x="82" y="52" width="36" height="9" rx="2"/>
+    <rect x="84" y="64" width="32" height="9" rx="2"/>
+    <rect x="86" y="76" width="28" height="9" rx="2"/>
+    <circle cx="100" cy="102" r="12"/>
+    <path d="M100 116c-22 32-36 80-42 122h84c-6-42-20-90-42-122z" fill="currentColor" fill-opacity=".16"/>
+    <path d="M114 148l26-24M140 124l8-6M140 124l6 8"/>
+    <circle cx="78" cy="204" r="7"/>
+    <path d="M82 209l30 22M106 226l-4 5M112 231l-4 5"/>
+    <circle cx="122" cy="204" r="7"/>
+    <path d="M118 209l-30 22M94 226l4 5M88 231l4 5"/>
+    <rect x="30" y="118" width="14" height="120" rx="2"/>
+    <rect x="156" y="118" width="14" height="120" rx="2"/>
+    <path d="M30 238h14M156 238h14"/>
+  </g></symbol>
+  <!-- 6 연인 -->
+  <symbol id="arc-6" viewBox="0 0 200 280"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="100" cy="56" r="18"/>
+    <path d="M100 28v-8M72 56h-8M128 56h8M80 36l-6-6M120 36l6-6"/>
+    <path d="M64 200L100 128L136 200Z"/>
+    <path d="M90 148L100 132L110 148L104 146L100 152L96 146Z" fill="currentColor" fill-opacity=".5"/>
+    <circle cx="62" cy="162" r="10"/>
+    <path d="M62 172l-14 48h28z" fill="currentColor" fill-opacity=".18"/>
+    <circle cx="138" cy="162" r="10"/>
+    <path d="M138 172l-14 48h28z" fill="currentColor" fill-opacity=".18"/>
+    <path d="M28 222v-54"/>
+    <circle cx="24" cy="164" r="4"/><circle cx="32" cy="152" r="4"/><circle cx="26" cy="140" r="4"/>
+    <path d="M172 222v-54"/>
+    <circle cx="168" cy="162" r="3.5" fill="currentColor" stroke="none"/><circle cx="175" cy="150" r="3.5" fill="currentColor" stroke="none"/><circle cx="170" cy="138" r="3.5" fill="currentColor" stroke="none"/>
+    <path d="M36 224h128"/>
+  </g></symbol>
+  <!-- 7 전차 -->
+  <symbol id="arc-7" viewBox="0 0 200 280"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M56 56h88v36H56z" fill="currentColor" fill-opacity=".14"/>
+    <circle cx="70" cy="70" r="2" fill="currentColor" stroke="none"/><circle cx="86" cy="64" r="2" fill="currentColor" stroke="none"/><circle cx="100" cy="76" r="2.5" fill="currentColor" stroke="none"/><circle cx="116" cy="66" r="2" fill="currentColor" stroke="none"/><circle cx="130" cy="76" r="2" fill="currentColor" stroke="none"/>
+    <path d="M56 92v54M144 92v54"/>
+    <circle cx="100" cy="108" r="11"/>
+    <circle cx="92" cy="93" r="2.5" fill="currentColor" stroke="none"/><circle cx="100" cy="88" r="2.5" fill="currentColor" stroke="none"/><circle cx="108" cy="93" r="2.5" fill="currentColor" stroke="none"/>
+    <path d="M84 146c2-20 8-28 16-28s14 8 16 28z" fill="currentColor" fill-opacity=".16"/>
+    <rect x="58" y="146" width="84" height="54" rx="4"/>
+    <circle cx="100" cy="172" r="12"/>
+    <path d="M88 172c-8-6-12-12-14-18 8 2 14 6 18 12M112 172c8-6 12-12 14-18-8 2-14 6-18 12"/>
+    <circle cx="70" cy="222" r="16"/><circle cx="130" cy="222" r="16"/>
+    <path d="M70 206v32M54 222h32M58.7 210.7l22.6 22.6M81.3 210.7l-22.6 22.6"/>
+    <path d="M130 206v32M114 222h32M118.7 210.7l22.6 22.6M141.3 210.7l-22.6 22.6"/>
+  </g></symbol>
+  <!-- 8 힘 -->
+  <symbol id="arc-8" viewBox="0 0 200 280"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M78 52c0-14 16-14 22 0 6 14 22 14 22 0 0-14-16-14-22 0-6 14-22 14-22 0z"/>
+    <circle cx="100" cy="160" r="46"/>
+    <circle cx="100" cy="160" r="30"/>
+    <circle cx="78" cy="128" r="6"/><circle cx="122" cy="128" r="6"/>
+    <circle cx="89" cy="154" r="2.5" fill="currentColor" stroke="none"/><circle cx="111" cy="154" r="2.5" fill="currentColor" stroke="none"/>
+    <path d="M94 164h12l-6 8z" fill="currentColor"/>
+    <path d="M100 172c0 6-8 8-12 4M100 172c0 6 8 8 12 4"/>
+    <circle cx="48" cy="170" r="3" fill="currentColor" stroke="none"/><circle cx="50" cy="138" r="3" fill="currentColor" stroke="none"/><circle cx="64" cy="108" r="3" fill="currentColor" stroke="none"/><circle cx="88" cy="86" r="3" fill="currentColor" stroke="none"/><circle cx="112" cy="86" r="3" fill="currentColor" stroke="none"/><circle cx="136" cy="108" r="3" fill="currentColor" stroke="none"/><circle cx="150" cy="138" r="3" fill="currentColor" stroke="none"/><circle cx="152" cy="170" r="3" fill="currentColor" stroke="none"/>
+    <path d="M64 226h72"/>
+  </g></symbol>
+  <!-- 9 은둔자 -->
+  <symbol id="arc-9" viewBox="0 0 200 280"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M100 93c-18 4-26 24-20 46M100 93c18 4 26 24 20 46"/>
+    <path d="M100 122c-20 28-30 66-36 98h72c-6-32-16-70-36-98z" fill="currentColor" fill-opacity=".16"/>
+    <circle cx="100" cy="110" r="11"/>
+    <path d="M68 134v100"/>
+    <path d="M84 152l-14-10"/>
+    <path d="M116 148l26-22"/>
+    <circle cx="150" cy="112" r="13"/>
+    <path d="M150 104l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="currentColor" stroke="none"/>
+    <path d="M150 94v-5M137 100l-4-4M163 100l4-4M150 130v5"/>
+    <path d="M32 240l44-44 24 18 26-30 42 56"/>
+    <path d="M40 240h120"/>
+  </g></symbol>
+  <!-- 10 운명의 수레바퀴 -->
+  <symbol id="arc-10" viewBox="0 0 200 280"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M100 32l3 13 13 3-13 3-3 13-3-13-13-3 13-3z" fill="currentColor"/>
+    <circle cx="100" cy="146" r="62"/>
+    <circle cx="100" cy="146" r="46"/>
+    <circle cx="100" cy="146" r="11"/>
+    <path d="M100 84v51M100 157v51M38 146h51M111 146h51M143.8 189.8l-36-36M143.8 102.2l-36 36M56.2 189.8l36-36M56.2 102.2l36 36"/>
+    <circle cx="100" cy="84" r="4" fill="currentColor" stroke="none"/><circle cx="38" cy="146" r="4" fill="currentColor" stroke="none"/><circle cx="162" cy="146" r="4" fill="currentColor" stroke="none"/><circle cx="100" cy="208" r="4" fill="currentColor" stroke="none"/>
+    <path d="M22 78c0-6 6-10 12-8 2-6 10-8 16-2 4-2 10 0 10 6"/>
+    <path d="M178 78c0-6-6-10-12-8-2-6-10-8-16-2-4-2-10 0-10 6"/>
+  </g></symbol>
+  <!-- 11 정의 -->
+  <symbol id="arc-11" viewBox="0 0 200 280"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="100" cy="50" r="6"/>
+    <path d="M100 56v150"/>
+    <path d="M100 224l-6-18h12z" fill="currentColor" fill-opacity=".3"/>
+    <path d="M82 168h36"/>
+    <path d="M38 100h124"/>
+    <path d="M38 100v26M162 100v26"/>
+    <path d="M18 126h40M142 126h40"/>
+    <path d="M18 126q20 24 40 0z" fill="currentColor" fill-opacity=".16"/>
+    <path d="M142 126q20 24 40 0z" fill="currentColor" fill-opacity=".16"/>
+    <path d="M66 238h68M56 246h88"/>
+  </g></symbol>
+  <!-- 12 매달린 사람 -->
+  <symbol id="arc-12" viewBox="0 0 200 280"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M44 52h112M156 52v184M124 236h60"/>
+    <path d="M100 52v32"/>
+    <path d="M100 90l28-8 10 28"/>
+    <path d="M100 84v48"/>
+    <path d="M100 132c-14 8-20 26-16 44h32c4-18-2-36-16-44z" fill="currentColor" fill-opacity=".16"/>
+    <path d="M84 142l16 24 16-24"/>
+    <circle cx="100" cy="192" r="13"/>
+    <path d="M100 166v-6M112 169l4-5M124 180l6-2M126 194l6 2M120 208l5 5M100 218v6M80 208l-5 5M76 180l-6-2M88 169l-4-5"/>
+  </g></symbol>
+  <!-- 13 죽음 -->
+  <symbol id="arc-13" viewBox="0 0 200 280"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M52 236a48 48 0 0 1 96 0"/>
+    <path d="M100 178v-14M76 184l-8-12M124 184l8-12M58 200l-12-8M142 200l12-8"/>
+    <path d="M36 236h128"/>
+    <path d="M58 56v170"/>
+    <path d="M58 62h92v48H58z"/>
+    <circle cx="104" cy="86" r="4.5"/><circle cx="104" cy="75" r="4.5"/><circle cx="114.5" cy="82.6" r="4.5"/><circle cx="110.5" cy="94.9" r="4.5"/><circle cx="97.5" cy="94.9" r="4.5"/><circle cx="93.5" cy="82.6" r="4.5"/>
+    <circle cx="104" cy="86" r="3" fill="currentColor" stroke="none"/>
+    <path d="M84 232l48-112"/>
+    <path d="M132 120c32-12 44-44 26-72 4 32-12 56-40 64z" fill="currentColor" fill-opacity=".2"/>
+  </g></symbol>
+  <!-- 14 절제 -->
+  <symbol id="arc-14" viewBox="0 0 200 280"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M80 118C50 100 34 72 46 50c14 10 28 28 38 50z" fill="currentColor" fill-opacity=".16"/>
+    <path d="M120 118c30-18 46-46 34-68-14 10-28 28-38 50z" fill="currentColor" fill-opacity=".16"/>
+    <path d="M54 66l20 24M64 84l14 18M146 66l-20 24M136 84l-14 18"/>
+    <circle cx="100" cy="108" r="12"/>
+    <circle cx="100" cy="94" r="3" fill="currentColor" stroke="none"/>
+    <path d="M100 122c-18 34-32 80-40 116h80c-8-36-22-82-40-116z" fill="currentColor" fill-opacity=".16"/>
+    <path d="M66 160h22l-4 16H70z" fill="currentColor" fill-opacity=".18"/>
+    <path d="M77 176v6M70 182h14"/>
+    <path d="M114 176h22l-4 16h-14z" fill="currentColor" fill-opacity=".18"/>
+    <path d="M125 192v6M118 198h14"/>
+    <path d="M88 164c14 10 24 14 28 12"/>
+    <circle cx="97" cy="168" r="1.8" fill="currentColor" stroke="none"/><circle cx="107" cy="173" r="1.8" fill="currentColor" stroke="none"/>
+    <path d="M36 248h128"/>
+  </g></symbol>
+  <!-- 15 악마 -->
+  <symbol id="arc-15" viewBox="0 0 200 280"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="100" cy="84" r="30"/>
+    <path d="M100 106L87.1 66.2L120.9 90.8L79.1 90.8L112.9 66.2Z"/>
+    <path d="M74 58C64 46 68 32 84 34M126 58c10-12 6-26-10-24"/>
+    <path d="M78 158C48 150 28 124 32 92c18 16 30 36 50 54z" fill="currentColor" fill-opacity=".16"/>
+    <path d="M122 158c30-8 50-34 46-66-18 16-30 36-50 54z" fill="currentColor" fill-opacity=".16"/>
+    <path d="M100 148c-22 12-30 48-32 78h64c-2-30-10-66-32-78z" fill="currentColor" fill-opacity=".16"/>
+    <rect x="54" y="226" width="92" height="16" rx="3" fill="currentColor" fill-opacity=".14"/>
+    <path d="M54 226q-18-8-16-24M146 226q18-8 16-24"/>
+    <circle cx="38" cy="196" r="5"/><circle cx="162" cy="196" r="5"/>
+  </g></symbol>
+  <!-- 16 탑 -->
+  <symbol id="arc-16" viewBox="0 0 200 280"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M76 96h48v130H76z"/>
+    <path d="M76 96V84h10v8h10v-8h8v8h10v-8h10v12"/>
+    <path d="M92 226v-48a8 8 0 0 1 16 0v48"/>
+    <path d="M44 30l26 32-18 6 26 36-16 4 26 34" stroke-width="2.8"/>
+    <path d="M118 44l10 14 10-16 10 18 14-10-6 26-28-6z" fill="currentColor" fill-opacity=".2"/>
+    <path d="M64 152c-8 12-2 22 6 20 8-2 8-12 0-22z" fill="currentColor" fill-opacity=".2"/>
+    <path d="M136 140c-8 12-2 22 6 20 8-2 8-12 0-22z" fill="currentColor" fill-opacity=".2"/>
+    <circle cx="48" cy="196" r="5"/><path d="M48 201v12M40 205l8 4 8-4"/>
+    <circle cx="152" cy="198" r="5"/><path d="M152 203v12M144 207l8 4 8-4"/>
+    <path d="M34 240l34-10 36 8 36-10 26 12"/>
+  </g></symbol>
+  <!-- 17 별 -->
+  <symbol id="arc-17" viewBox="0 0 200 280"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M134 86L112 81L124 62L105 74L100 52L95 74L76 62L88 81L66 86L88 91L76 110L95 98L100 120L105 98L124 110L112 91Z" fill="currentColor" fill-opacity=".92"/>
+    <path d="M44 54l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM156 54l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM38 126l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM162 126l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM100 26l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z" fill="currentColor" stroke="none"/>
+    <path d="M36 208q16-7 32 0t32 0 32 0 32 0"/>
+    <path d="M44 224q18-8 36 0t36 0 36 0"/>
+    <path d="M58 240q14-6 28 0t28 0 28 0"/>
+    <circle cx="28" cy="176" r="2.2" fill="currentColor" stroke="none"/><circle cx="172" cy="176" r="2.2" fill="currentColor" stroke="none"/><circle cx="34" cy="150" r="1.8" fill="currentColor" stroke="none"/><circle cx="166" cy="150" r="1.8" fill="currentColor" stroke="none"/>
+  </g></symbol>
+  <!-- 18 달 -->
+  <symbol id="arc-18" viewBox="0 0 200 280"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M100 38A34 34 0 1 0 100 106A47 47 0 0 1 100 38Z" fill="currentColor" fill-opacity=".9"/>
+    <path d="M72 114v6M112 122v6M136 110v6M58 104v6"/>
+    <circle cx="72" cy="126" r="2.4" fill="currentColor" stroke="none"/><circle cx="112" cy="134" r="2.4" fill="currentColor" stroke="none"/><circle cx="136" cy="122" r="2.4" fill="currentColor" stroke="none"/><circle cx="58" cy="116" r="2.4" fill="currentColor" stroke="none"/>
+    <rect x="26" y="160" width="20" height="76" rx="1"/>
+    <path d="M26 160v-10h8v6h4v-6h8v10"/>
+    <rect x="154" y="160" width="20" height="76" rx="1"/>
+    <path d="M154 160v-10h8v6h4v-6h8v10"/>
+    <path d="M84 238c0-22 32-24 32-42 0-12-22-14-22-28"/>
+    <path d="M108 238c0-18-10-22-10-34 0-8 16-10 16-22"/>
+    <path d="M36 242q32-12 64 0t64 0"/>
+  </g></symbol>
+  <!-- 19 태양 -->
+  <symbol id="arc-19" viewBox="0 0 200 280"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="100" cy="104" r="36" fill="currentColor" fill-opacity=".2"/>
+    <circle cx="88" cy="98" r="3" fill="currentColor" stroke="none"/><circle cx="112" cy="98" r="3" fill="currentColor" stroke="none"/>
+    <path d="M88 114q12 10 24 0"/>
+    <path d="M148 104h16M141.6 128l13.8 8M124 145.6l8 13.8M100 152v16M76 145.6l-8 13.8M58.4 128l-13.8 8M52 104H36M58.4 80l-13.8-8M76 62.4l-8-13.8M100 56V40M124 62.4l8-13.8M141.6 80l13.8-8"/>
+    <path d="M56 238v-30M100 238v-36M144 238v-30"/>
+    <circle cx="56" cy="196" r="9" fill="currentColor" fill-opacity=".2"/>
+    <circle cx="70" cy="196" r="3.5"/><circle cx="63" cy="208.1" r="3.5"/><circle cx="49" cy="208.1" r="3.5"/><circle cx="42" cy="196" r="3.5"/><circle cx="49" cy="183.9" r="3.5"/><circle cx="63" cy="183.9" r="3.5"/>
+    <circle cx="100" cy="190" r="9" fill="currentColor" fill-opacity=".2"/>
+    <circle cx="114" cy="190" r="3.5"/><circle cx="107" cy="202.1" r="3.5"/><circle cx="93" cy="202.1" r="3.5"/><circle cx="86" cy="190" r="3.5"/><circle cx="93" cy="177.9" r="3.5"/><circle cx="107" cy="177.9" r="3.5"/>
+    <circle cx="144" cy="196" r="9" fill="currentColor" fill-opacity=".2"/>
+    <circle cx="158" cy="196" r="3.5"/><circle cx="151" cy="208.1" r="3.5"/><circle cx="137" cy="208.1" r="3.5"/><circle cx="130" cy="196" r="3.5"/><circle cx="137" cy="183.9" r="3.5"/><circle cx="151" cy="183.9" r="3.5"/>
+    <path d="M36 240h128"/>
+  </g></symbol>
+  <!-- 20 심판 -->
+  <symbol id="arc-20" viewBox="0 0 200 280"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M36 66c0-14 18-18 26-8 6-16 30-16 36 0 12-10 30-4 28 12"/>
+    <path d="M70 82l42-16 14-12 10 14-14 12-40 18z" fill="currentColor" fill-opacity=".18"/>
+    <path d="M122 50a14 14 0 0 1 18 16"/>
+    <path d="M116 74v46"/>
+    <path d="M116 92h30v22h-30z"/>
+    <path d="M131 96v14M123 103h16"/>
+    <circle cx="100" cy="180" r="10"/>
+    <path d="M100 190l-10 38h20z" fill="currentColor" fill-opacity=".18"/>
+    <path d="M92 196l-20-24M108 196l20-24"/>
+    <circle cx="60" cy="198" r="8"/>
+    <path d="M60 206l-8 30h16z" fill="currentColor" fill-opacity=".18"/>
+    <path d="M54 210l-14-16"/>
+    <circle cx="140" cy="198" r="8"/>
+    <path d="M140 206l-8 30h16z" fill="currentColor" fill-opacity=".18"/>
+    <path d="M146 210l14-16"/>
+    <path d="M34 242q16-7 32 0t32 0 32 0 32 0"/>
+  </g></symbol>
+  <!-- 21 세계 -->
+  <symbol id="arc-21" viewBox="0 0 200 280"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M100 58A54 82 0 0 0 100 222"/>
+    <path d="M100 58A54 82 0 0 1 100 222"/>
+    <circle cx="48" cy="140" r="3" fill="currentColor" stroke="none"/><circle cx="51" cy="114" r="3" fill="currentColor" stroke="none"/><circle cx="62" cy="88" r="3" fill="currentColor" stroke="none"/><circle cx="79" cy="68" r="3" fill="currentColor" stroke="none"/><circle cx="58" cy="168" r="3" fill="currentColor" stroke="none"/><circle cx="70" cy="194" r="3" fill="currentColor" stroke="none"/><circle cx="88" cy="214" r="3" fill="currentColor" stroke="none"/>
+    <circle cx="152" cy="140" r="3" fill="currentColor" stroke="none"/><circle cx="149" cy="114" r="3" fill="currentColor" stroke="none"/><circle cx="138" cy="88" r="3" fill="currentColor" stroke="none"/><circle cx="121" cy="68" r="3" fill="currentColor" stroke="none"/><circle cx="142" cy="168" r="3" fill="currentColor" stroke="none"/><circle cx="130" cy="194" r="3" fill="currentColor" stroke="none"/><circle cx="112" cy="214" r="3" fill="currentColor" stroke="none"/>
+    <path d="M84 54L100 44l16 10-16 10z" fill="currentColor" fill-opacity=".2"/>
+    <path d="M84 228l16-10 16 10-16 10z" fill="currentColor" fill-opacity=".2"/>
+    <circle cx="100" cy="114" r="9"/>
+    <path d="M100 123v37"/>
+    <path d="M100 130l-20-12M100 130l20-12"/>
+    <path d="M100 160l-14 26M100 160l14 26"/>
+    <path d="M40 52l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM160 52l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM40 228l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM160 228l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="currentColor" stroke="none"/>
+  </g></symbol>
+  <!-- 카드 뒷면 -->
+  <symbol id="card-back" viewBox="0 0 200 280"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="12" y="12" width="176" height="256" rx="12"/>
+    <rect x="22" y="22" width="156" height="236" rx="7"/>
+    <path d="M100 64L138 140L100 216L62 140Z"/>
+    <circle cx="100" cy="140" r="26"/>
+    <circle cx="100" cy="140" r="8" fill="currentColor" stroke="none"/>
+    <path d="M100 84v22M100 174v22M80 140H68M120 140h12"/>
+    <circle cx="40" cy="40" r="2.4" fill="currentColor" stroke="none"/><circle cx="160" cy="40" r="2.4" fill="currentColor" stroke="none"/><circle cx="40" cy="240" r="2.4" fill="currentColor" stroke="none"/><circle cx="160" cy="240" r="2.4" fill="currentColor" stroke="none"/>
+    <path d="M100 44l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM100 220l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="currentColor" stroke="none"/>
+  </g></symbol>
+</svg>
+
+<div class="app">
+  <header class="masthead">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l3.2 9.3 9.8 3.7-9.8 3.7L16 29l-3.2-9.3L3 16l9.8-3.7z" fill="currentColor"/><circle cx="26" cy="6" r="1.8" fill="currentColor"/><circle cx="6" cy="26" r="1.4" fill="currentColor" opacity=".7"/></svg>
+      <div style="min-width:0">
+        <h1>오늘의 별</h1>
+        <p class="today-line" id="today-line">오늘</p>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="view" id="view-fortune" data-view="fortune" aria-label="오늘의 운세"></section>
+    <section class="view" id="view-tarot" data-view="tarot" aria-label="오늘의 타로" hidden></section>
+    <section class="view" id="view-numbers" data-view="numbers" aria-label="오늘의 행운 번호" hidden></section>
+    <section class="view" id="view-vault" data-view="vault" aria-label="내 보관함" hidden></section>
+  </main>
+
+  <footer class="app-footer" id="app-footer">
+    <p class="foot-brand">오늘의 별 — 운세·타로·행운 번호</p>
+    <p>본 앱의 운세·타로·행운 번호는 오락 및 참고용 콘텐츠이며, 미래·건강·투자·복권 당첨 등을 보장하지 않습니다.</p>
+    <p>생년월일·기록은 서버로 전송되지 않고 기기 내에만 저장됩니다.</p>
+    <p class="foot-links"><a href="privacy.html">개인정보처리방침</a><a href="mailto:Grand_Master@muaythai.or.kr">Grand_Master@muaythai.or.kr</a><a href="http://무에타이.com" target="_blank" rel="noopener">http://무에타이.com</a></p>
+    <p>운영 · 무에타이 제왕회관</p>
+  </footer>
+
+  <nav class="tabbar" aria-label="주요 화면">
+    <button type="button" class="tab is-active" id="tab-fortune" data-tab="fortune" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-fortune"/></svg><span>운세</span>
+    </button>
+    <button type="button" class="tab" id="tab-tarot" data-tab="tarot">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tarot"/></svg><span>타로</span>
+    </button>
+    <button type="button" class="tab" id="tab-numbers" data-tab="numbers">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-numbers"/></svg><span>행운 번호</span>
+    </button>
+    <button type="button" class="tab" id="tab-vault" data-tab="vault">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-vault"/></svg><span>보관함</span><span class="badge" id="vault-badge" hidden></span>
+    </button>
+  </nav>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ───────── 기본 상수 ───────── */
+var ANIMALS = ['쥐','소','호랑이','토끼','용','뱀','말','양','원숭이','닭','개','돼지'];
+var STEMS = ['갑','을','병','정','무','기','경','신','임','계'];
+var BRANCHES = ['자','축','인','묘','진','사','오','미','신','유','술','해'];
+var WEEKDAYS = ['일','월','화','수','목','금','토'];
+
+var ICONS = { wealth:'i-wealth', love:'i-love', work:'i-work', health:'i-health' };
+
+var TIERS = [
+  { title:'별이 등을 밀어주는 날', desc:'하는 일마다 반응이 부드러워요. 앞에서 끌기보다 마음 가는 대로 한 걸음을 내디뎌 보세요.' },
+  { title:'잔잔히 흐르는 좋은 기운', desc:'큰 파도는 없지만 필요한 것들이 제때 들어와요. 손에 든 일을 차분히 이어가면 좋은 결과가 따라와요.' },
+  { title:'고요히 힘을 쌓는 날', desc:'서두르면 놓치기 쉬운 날이에요. 오늘은 하나를 확실히 끝내는 데 집중해 보세요.' },
+  { title:'쉬어가며 정비하는 날', desc:'작은 일에도 마음이 흔들리기 쉬워요. 큰 결정은 미루고 몸과 마음을 가볍게 추스르면 내일이 더 밝아요.' }
+];
+
+var CATS = [
+  { key:'wealth', name:'재물', lines:[
+    '작은 지출을 아끼면 기분 좋은 잔액이 생겨요.',
+    '뜻밖의 환급금이나 할인 혜택이 따라와요.',
+    '충동구매만 피하면 지갑이 든든해요.',
+    '오래된 미수금이나 포인트를 챙기기 좋은 날이에요.',
+    '큰 결제보다 작은 실속 소비가 이득이에요.',
+    '들어오는 돈은 반갑게, 나가는 돈은 한 번 더 확인해요.',
+    '오늘은 내 돈을 지키는 꼼꼼함이 재물운이에요.',
+    '가격을 비교해 보면 더 나은 조건을 만나요.'
+  ]},
+  { key:'love', name:'연애', lines:[
+    '솔직한 한마디가 마음의 거리를 좁혀요.',
+    '작은 칭찬이 평범한 하루를 특별하게 만들어요.',
+    '오래 참았던 말은 부드럽게 꺼내기 좋은 날이에요.',
+    '혼자만의 시간도 사랑의 일부예요. 나를 먼저 다독여요.',
+    '오늘은 안부 한 통이 설레는 계기가 돼요.',
+    '상대의 마음을 짐작하기보다 물어보면 더 가까워져요.',
+    '싱글이라면 오래된 취미에서 인연의 실마리를 찾아요.',
+    '애정 표현은 크게 말이 아니라 작게 행동하기예요.'
+  ]},
+  { key:'work', name:'직장', lines:[
+    '우선순위 하나만 정하면 하루가 가벼워져요.',
+    '미뤄 둔 연락 하나가 일을 술술 풀리게 해요.',
+    '동료에게 먼저 건넨 도움이 돌아와요.',
+    '서류와 일정은 두 번 확인하면 실수가 사라져요.',
+    '오늘의 작은 성과를 꼭 기록으로 남겨요.',
+    '결론을 먼저 말하면 더 잘 통해요.',
+    '집중이 잘 되는 시간대에 중요한 일을 배치해요.',
+    '완벽보다 완료가 오늘의 미덕이에요.'
+  ]},
+  { key:'health', name:'건강', lines:[
+    '물 한 잔을 자주 마시면 컨디션이 맑아져요.',
+    '어깨와 목을 천천히 스트레칭해 주세요.',
+    '늦은 밤 야식만 참아도 내일이 가벼워요.',
+    '15분 산책이 기분을 바꿔놓아요.',
+    '평소보다 30분 일찍 잠자리에 들기 좋은 날이에요.',
+    '따뜻한 차 한 잔으로 몸을 풀어 주세요.',
+    '무리한 운동보다 가벼운 걷기가 잘 맞아요.',
+    '눈을 잠시 멀리 보며 쉬어가면 피로가 풀려요.'
+  ]}
+];
+
+var COLORS = [
+  { n:'골드', c:'#C9A03A' }, { n:'미드나잇 블루', c:'#22356B' }, { n:'버건디', c:'#7A2F45' },
+  { n:'에메랄드', c:'#1F6B58' }, { n:'라벤더', c:'#8B7BC7' }, { n:'코랄', c:'#E07A6A' },
+  { n:'크림 아이보리', c:'#EFE4C8' }, { n:'틸 블루', c:'#2E7D8A' }, { n:'와인 레드', c:'#8E2C3A' },
+  { n:'스카이 블루', c:'#6EA6D8' }, { n:'카멜 브라운', c:'#A97A4B' }, { n:'세이지 그린', c:'#7E9A72' }
+];
+var TIMES = ['오전 7시–9시','오전 9시–11시','오전 11시–오후 1시','오후 1시–3시','오후 3시–5시','오후 5시–7시','오후 7시–9시','밤 9시–11시'];
+var DIRS = [
+  { n:'동쪽', deg:90 }, { n:'남쪽', deg:180 }, { n:'서쪽', deg:270 }, { n:'북쪽', deg:0 },
+  { n:'동남쪽', deg:135 }, { n:'동북쪽', deg:45 }, { n:'서남쪽', deg:225 }, { n:'서북쪽', deg:315 }
+];
+var ADVICE = [
+  '서두르지 말고 한 가지에만 집중해 보세요.',
+  '먼저 웃어 주면 좋은 기운이 따라옵니다.',
+  '오늘은 평소보다 물 한 잔을 더 챙겨 보세요.',
+  '미뤄 둔 작은 일 하나를 먼저 끝내 보세요.',
+  '감사한 일 세 가지를 적어 보면 하루가 따뜻해져요.',
+  '가까운 사람에게 안부를 한 번 전해 보세요.',
+  '돈이 나가는 일은 하루만 더 생각하고 결정하세요.',
+  '바람이 부는 대로 창문을 열듯 마음을 열어 보세요.',
+  '가방 속을 정리하면 오늘의 행운이 더 잘 보여요.',
+  '모르는 것은 솔직하게 묻는 편이 이득이에요.',
+  '가장 익숙한 길보다 한 번쯤 새로운 길을 택해 보세요.',
+  '약속 시간보다 5분 일찍 움직여 보세요.',
+  '큰소리보다 차분한 목소리가 더 잘 먹혀요.',
+  '잠들기 전 오늘 잘한 일 하나를 떠올려 보세요.',
+  '남의 시선보다 내 호흡을 먼저 챙기세요.',
+  '좋아하는 노래 한 곡으로 기분의 온도를 올려 보세요.'
+];
+
+var TAROT = [
+  { num:'0', n:'바보', e:'The Fool', k:['새로운 시작','모험','순수'],
+    u:'새로운 첫걸음을 내딛기 좋은 날이에요. 계획이 완벽하지 않아도 가벼운 마음이 길을 열어 줍니다.',
+    ut:'망설였던 작은 일 하나를 오늘 바로 시작해 보세요.',
+    r:'준비 없이 뛰어들면 발이 걸리기 쉬워요. 오늘은 한 박자 쉬며 상황을 먼저 살펴보세요.',
+    rt:'계획표에 첫 단계만 적어 두고 내일 다시 움직여요.' },
+  { num:'I', n:'마법사', e:'The Magician', k:['재능','집중','의지'],
+    u:'필요한 도구와 재능이 모두 손안에 있어요. 생각이 맑으니 원하는 일을 구체적으로 말해 보세요.',
+    ut:'오늘 해낼 일 하나를 소리 내어 스스로에게 말해 보세요.',
+    r:'능력은 있지만 쓰임새가 흐릿해요. 여러 가지를 벌이기보다 하나에 집중해요.',
+    rt:'할 일 목록에서 가장 중요한 한 가지를 먼저 지워 보세요.' },
+  { num:'II', n:'여사제', e:'The High Priestess', k:['직감','침묵','내면의 목소리'],
+    u:'말보다 직감이 정확한 날이에요. 조용히 귀를 기울이면 답이 안에서 들려옵니다.',
+    ut:'잠깐 눈을 감고 마음에 떠오르는 답을 메모해 보세요.',
+    r:'확실하지 않은 소문에 흔들리기 쉬워요. 판단은 사실을 확인한 뒤에 해요.',
+    rt:'결정 전에 상대에게 직접 한 번 더 물어보세요.' },
+  { num:'III', n:'여황제', e:'The Empress', k:['풍요','보살핌','아름다움'],
+    u:'넉넉함과 따뜻함이 흐르는 날이에요. 주변을 가꾸고 아끼면 기분 좋은 풍요가 돌아옵니다.',
+    ut:'책상이나 창가에 작은 식물이나 꽃 한 가지를 들여 놓아요.',
+    r:'주느라 지쳐 있지는 않았나요? 오늘은 나 자신에게 먼저 다정하게 베풀어요.',
+    rt:'좋아하는 차 한 잔으로 10분만 나만의 시간을 가져요.' },
+  { num:'IV', n:'황제', e:'The Emperor', k:['질서','기초','책임'],
+    u:'질서와 계획을 세우기에 좋은 날이에요. 기초를 단단히 다지면 주변이 믿고 따릅니다.',
+    ut:'이번 주 일정과 지출을 한 장에 정리해 보세요.',
+    r:'고집이 통제로 바뀌기 쉬워요. 내 방식을 고집하기보다 상대의 이유를 한 번 들어보세요.',
+    rt:'오늘은 지시보다 질문을 먼저 건네 보세요.' },
+  { num:'V', n:'교황', e:'The Hierophant', k:['배움','전통','조언'],
+    u:'배움과 조언이 귀하게 쓰이는 날이에요. 익숙한 지혜나 선배의 한마디가 길잡이가 됩니다.',
+    ut:'“이건 어떻게 할까요?”라고 배움을 청해 보세요.',
+    r:'틀에 박힌 방법이 답답하게 느껴져요. 원칙을 지키되 내 방식 한 가지를 더해 보세요.',
+    rt:'해 오던 방법에 작은 변화 하나를 시도해 보세요.' },
+  { num:'VI', n:'연인', e:'The Lovers', k:['사랑','선택','조화'],
+    u:'마음이 통하는 순간이 찾아오는 날이에요. 진심을 택하면 관계가 한 뼘 가까워집니다.',
+    ut:'소중한 사람에게 고맙다는 말을 짧게 전해 보세요.',
+    r:'선택 앞에서 마음이 갈라지기 쉬워요. 남의 기준보다 내가 진짜 원하는 것을 먼저 물어요.',
+    rt:'두 갈래 길이 있으면 각각의 좋은 점을 한 줄씩 적어 비교해요.' },
+  { num:'VII', n:'전차', e:'The Chariot', k:['전진','의지','승리'],
+    u:'속도를 내기 좋은 날이에요. 목표를 정하고 곧장 나아가면 밀려오는 일도 없습니다.',
+    ut:'오늘 꼭 끝낼 일 하나를 정해 두고 먼저 달려가 보세요.',
+    r:'힘이 앞서면 방향이 흔들려요. 잠시 멈춰 목적지가 맞는지 되짚어 보세요.',
+    rt:'출발하기 전에 할 일의 순서만 세 줄로 적어요.' },
+  { num:'VIII', n:'힘', e:'Strength', k:['용기','인내','다정함'],
+    u:'부드러운 용기가 빛나는 날이에요. 화를 가라앉히고 인내심을 내면 어떤 일도 웃으며 이겨냅니다.',
+    ut:'짜증이 올라오면 세 번 숨을 고른 뒤 말해요.',
+    r:'자신감이 조금 흔들릴 수 있어요. 스스로를 몰아세우지 말고 잘한 일을 먼저 칭찬해요.',
+    rt:'거울을 보며 “잘하고 있어”라고 한 번 말해 보세요.' },
+  { num:'IX', n:'은둔자', e:'The Hermit', k:['성찰','고요','지혜'],
+    u:'혼자만의 고요함 속에서 중요한 깨달음을 얻는 날이에요. 잠시 물러나 생각을 가다듬어 보세요.',
+    ut:'저녁 10분은 휴대폰을 두고 조용히 생각을 정리해요.',
+    r:'생각이 너무 많아 혼자로 고립되지 않았나요? 마음을 한 사람에게 털어놓아 보세요.',
+    rt:'편한 지인에게 오늘 기분을 짧게라도 나눠 보세요.' },
+  { num:'X', n:'운명의 수레바퀴', e:'Wheel of Fortune', k:['전환점','흐름','행운'],
+    u:'흐름이 바뀌는 자리에 서 있어요. 예상하지 못한 행운이 굴러들어 오니 흐름을 놓치지 마세요.',
+    ut:'오늘 들어온 기회나 연락은 미루지 말고 바로 확인해 보세요.',
+    r:'잘 풀리지 않는 때는 잠시 지나갈 뿐이에요. 조급해하지 말고 흐름에 몸을 맡겨요.',
+    rt:'바꿀 수 없는 일은 내려놓고 바꿀 수 있는 한 가지에만 힘을 모아요.' },
+  { num:'XI', n:'정의', e:'Justice', k:['공정','균형','진실'],
+    u:'공정한 판단이 필요한 날이에요. 사실과 원칙을 따르면 누구에게나 당당한 결과를 얻습니다.',
+    ut:'계약이나 약속은 글로 남겨 두면 마음이 든든해요.',
+    r:'감정이 앞서 한쪽으로 기울기 쉬워요. 상대의 입장에서도 한 번 생각해 보세요.',
+    rt:'결정하기 전에 양쪽의 이유를 각각 한 줄씩 적어 보세요.' },
+  { num:'XII', n:'매달린 사람', e:'The Hanged Man', k:['멈춤','관점 전환','내려놓기'],
+    u:'멈춰 서면 다른 각도에서 길이 보여요. 오늘의 지체는 내일을 위한 좋은 준비입니다.',
+    ut:'막히는 일은 잠시 접어 두고 산책하며 머리를 식혀 보세요.',
+    r:'필요 없는 일에 매달려 시간이 흐르고 있어요. 지금 손에 쥔 것을 내려놓아 보세요.',
+    rt:'미루기만 한 일 하나는 오늘 과감히 접어 두어요.' },
+  { num:'XIII', n:'죽음', e:'Death', k:['끝','정리','새 시작'],
+    u:'낡은 것을 정리하면 새 자리가 열리는 날이에요. 끝은 다음 시작의 다른 이름입니다.',
+    ut:'오래된 잡동사니 한 가지를 버리거나 비워 보세요.',
+    r:'변화를 거부하면 마음만 무거워져요. 조금씩이라도 새로운 흐름에 발을 담가 보세요.',
+    rt:'늘 하던 습관 하나를 오늘만 다른 방식으로 해 보세요.' },
+  { num:'XIV', n:'절제', e:'Temperance', k:['균형','절도','인내'],
+    u:'서두르지 않고 한 방울씩 채우는 날이에요. 균형을 지키면 일도 마음도 자리 잡습니다.',
+    ut:'일과 쉼의 비율을 5대 5로 나눈다는 마음으로 시간을 써 보세요.',
+    r:'과함이나 부족함 어느 한쪽으로 기울기 쉬워요. 딱 중간 지점을 찾아 주세요.',
+    rt:'오늘은 좋아하는 것도 딱 절반만 즐겨 보세요.' },
+  { num:'XV', n:'악마', e:'The Devil', k:['유혹','집착','끊어내기'],
+    u:'솔깃한 유혹에 마음이 흔들릴 수 있어요. 나를 묶는 습관이나 약속을 알아차리는 것이 시작입니다.',
+    ut:'쉽게 빠지는 유혹 하나를 “내일 하기”로 미뤄 두세요.',
+    r:'무거운 족쇄가 풀리는 때예요. 끊고 싶었던 습관이나 관계를 정리할 용기가 생깁니다.',
+    rt:'“아니요” 한 번을 오늘 연습해 보세요.' },
+  { num:'XVI', n:'탑', e:'The Tower', k:['돌발','깨달음','재정비'],
+    u:'예상하지 못한 일로 판이 흔들릴 수 있어요. 무너진 자리에 오히려 더 튼튼한 기초를 세울 수 있습니다.',
+    ut:'돌발 상황이 생기면 평소 쓰던 메모와 지출을 먼저 점검해요.',
+    r:'폭풍이 지나간 뒤 정리가 시작돼요. 흔들림 후에 다시 세우면 오히려 단단해집니다.',
+    rt:'오늘 계획이 틀어져도 괜찮아요. 가장 급한 일 하나만 해결하세요.' },
+  { num:'XVII', n:'별', e:'The Star', k:['희망','치유','영감'],
+    u:'어두운 밤이 지나고 별빛이 들어오는 날이에요. 마음이 치유되고 앞을 향한 희망이 맑게 떠오릅니다.',
+    ut:'오늘 밤 하늘을 한 번 올려다보고 바라는 일 하나를 짧게 적어요.',
+    r:'기대가 흐려져 마음이 가라앉기 쉬워요. 작은 것부터 다시 소원을 적어 보세요.',
+    rt:'가장 가깝게 이루고 싶은 작은 목표 하나를 정해요.' },
+  { num:'XVIII', n:'달', e:'The Moon', k:['불안','환상','직감'],
+    u:'보이는 것과 숨은 것이 섞여 마음이 흔들릴 수 있어요. 추측은 줄이고 밝혀진 것만 믿어야 안전합니다.',
+    ut:'불안이 들면 걱정 한 줄과 확인할 사실 한 줄을 나눠 적어 보세요.',
+    r:'흐릿하던 기운이 걷히며 진실이 드러나는 때예요. 그사이 쌓인 오해를 가볍게 풀 수 있습니다.',
+    rt:'오해가 있는 사람과 짧은 메시지로 확인해 보세요.' },
+  { num:'XIX', n:'태양', e:'The Sun', k:['기쁨','성취','활력'],
+    u:'따뜻한 햇살이 비치는 밝은 날이에요. 자신감이 넘치고 주변에 환한 웃음이 저절로 퍼집니다.',
+    ut:'오늘 받은 좋은 소식이나 칭찬을 한 사람에게 나눠 주세요.',
+    r:'기대만큼 빛나지 않아도 괜찮아요. 작은 기쁨부터 알아채면 기운이 다시 올라옵니다.',
+    rt:'햇살 아래에서 5분만 걸으며 기분을 바꿔 보세요.' },
+  { num:'XX', n:'심판', e:'Judgement', k:['각성','재생','부름'],
+    u:'지난 시간이 결실을 맺고 새로운 부름이 들려오는 날이에요. 오래 품어 온 마음을 믿고 응답해 보세요.',
+    ut:'예전에 미뤄 둔 연락이나 계획을 오늘 다시 열어 보세요.',
+    r:'지나간 일을 되새기며 자신을 탓하기 쉬워요. 과거는 배움으로만 남기고 앞을 바라봐요.',
+    rt:'다른 사람에게 받고 싶은 말을 스스로에게 먼저 해 주세요.' },
+  { num:'XXI', n:'세계', e:'The World', k:['완성','충만','넓은 세계'],
+    u:'하던 일이 완성되고 한 바퀴가 온전히 마무리되는 날이에요. 마음이 놓이고 더 넓은 세계가 보입니다.',
+    ut:'끝낸 일을 스스로 축하하며 짧게라도 기념해 보세요.',
+    r:'마무리가 한 걸음 남았어요. 완벽하게 다 하려 하기보다 마지막 하나만 끝내 보세요.',
+    rt:'남은 일 목록에서 가장 끝에 있는 것 하나를 마무리해요.' }
+];
+TAROT.forEach(function(c, i){ c.idx = i; });
+
+/* ───────── 저장소 (키 하나에 항목 하나) ───────── */
+var store = (function(){
+  var ok = true;
+  try { localStorage.setItem('__df_t', '1'); localStorage.removeItem('__df_t'); } catch(e){ ok = false; }
+  var mem = {};
+  return {
+    get: function(k){
+      try { if(ok) return localStorage.getItem(k); } catch(e){}
+      return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null;
+    },
+    set: function(k, v){
+      mem[k] = v;
+      try { if(ok) localStorage.setItem(k, v); } catch(e){}
+    },
+    del: function(k){
+      delete mem[k];
+      try { if(ok) localStorage.removeItem(k); } catch(e){}
+    },
+    keys: function(){
+      if(!ok) return Object.keys(mem);
+      var out = [];
+      try { for(var i = 0; i < localStorage.length; i++){ out.push(localStorage.key(i)); } } catch(e){}
+      return out;
+    }
+  };
+})();
+
+/* ───────── 날짜·간지 ───────── */
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function dateKey(d){ d = d || new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function parseDateKey(k){ var p = String(k).split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]); }
+function fmtDateLong(d){ return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + WEEKDAYS[d.getDay()] + '요일'; }
+function jdn(y, m, d){
+  var a = Math.floor((14 - m) / 12), y2 = y + 4800 - a, m2 = m + 12 * a - 3;
+  return d + Math.floor((153 * m2 + 2) / 5) + 365 * y2 + Math.floor(y2 / 4) - Math.floor(y2 / 100) + Math.floor(y2 / 400) - 32045;
+}
+function dayGanji(y, m, d){ var i = (((jdn(y, m, d) + 49) % 60) + 60) % 60; return STEMS[i % 10] + BRANCHES[i % 12]; }
+function yearGanji(y, m, d){
+  var yy = (m < 2 || (m === 2 && d < 4)) ? y - 1 : y;
+  var i = (((yy - 4) % 60) + 60) % 60; return STEMS[i % 10] + BRANCHES[i % 12];
+}
+function zodiacOf(y, m, d){
+  var yy = (m < 2 || (m === 2 && d < 4)) ? y - 1 : y;
+  return (((yy - 4) % 12) + 12) % 12;
+}
+
+/* ───────── 해시 난수 ───────── */
+function hash32(str){
+  var h = 2166136261 >>> 0;
+  for(var i = 0; i < str.length; i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function mulberry32(a){
+  return function(){
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    var t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function rngFor(seed){ return mulberry32(hash32(seed)); }
+function randInt(n){
+  try {
+    var buf = new Uint32Array(1);
+    crypto.getRandomValues(buf);
+    return buf[0] % n;
+  } catch(e){ return Math.floor(Math.random() * n); }
+}
+function randToken(len){
+  var chars = 'abcdefghijklmnopqrstuvwxyz0123456789', s = '';
+  try {
+    var buf = new Uint8Array(len); crypto.getRandomValues(buf);
+    for(var i = 0; i < len; i++) s += chars[buf[i] % chars.length];
+  } catch(e){
+    for(var j = 0; j < len; j++) s += chars[Math.floor(Math.random() * chars.length)];
+  }
+  return s;
+}
+
+/* ───────── 상태 ───────── */
+// 손가락 탭이 아니거나 자동화된 미리보기(스토어 promo 캡처 등)에서는 애니메이션을 건너뛰고 최종 화면을 바로 보여 준다.
+function isAutomated(ev){
+  if(!(ev && ev.isTrusted)) return true;
+  return typeof navigator !== 'undefined' && navigator.webdriver === true;
+}
+var state = {
+  tab: 'fortune',
+  editing: false,
+  draftDate: '',
+  draftZod: null,
+  profile: null,
+  draw: null,
+  savedId: null,
+  confirmKey: null,
+  rollTimer: null
+};
+var lastDayKey = dateKey();
+
+function $(sel, root){ return (root || document).querySelector(sel); }
+function $$(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+function esc(s){ return String(s).replace(/[&<>"]/g, function(ch){ return ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' })[ch]; }); }
+
+/* ───────── 오락·참고용 고지 (구글 플레이 심사 필수 문구) ───────── */
+var NOTICE_DISCLAIMER = '본 앱의 운세·타로·행운 번호는 오락 및 참고용 콘텐츠이며, 미래·건강·투자·복권 당첨 등을 보장하지 않습니다.';
+var NOTICE_PRIVACY = '생년월일·기록은 서버로 전송되지 않고 기기 내에만 저장됩니다.';
+function noticeBox(){
+  return '<div class="notice-box" role="note"><p><strong>안내</strong>' + NOTICE_DISCLAIMER + '</p><p>' + NOTICE_PRIVACY + '</p></div>';
+}
+
+/* ───────── 프로필 ───────── */
+function loadProfile(){
+  var s = store.get('profile');
+  if(!s) return null;
+  if(s.indexOf('z:') === 0){ var i = Number(s.slice(2)); if(i >= 0 && i < 12) return { type:'z', z:i }; }
+  if(s.indexOf('d:') === 0){ var v = s.slice(2); if(/^\d{4}-\d{2}-\d{2}$/.test(v)) return { type:'d', v:v }; }
+  return null;
+}
+function profileLabel(p){
+  if(!p) return '';
+  if(p.type === 'z') return ANIMALS[p.z] + '띠';
+  var a = p.v.split('-').map(Number);
+  return a[0] + '년 ' + a[1] + '월 ' + a[2] + '일생 · ' + ANIMALS[zodiacOf(a[0], a[1], a[2])] + '띠';
+}
+function profileSeed(p){ return p.type === 'd' ? ('d:' + p.v) : ('z:' + p.z); }
+
+/* ───────── 운세 계산 (날짜+프로필 시드) ───────── */
+function getFortune(p, dk){
+  var r = rngFor(profileSeed(p) + '|' + dk);
+  var total = 56 + Math.floor(r() * 42);
+  var cats = CATS.map(function(c){
+    var raw = Math.round(total + (r() * 44 - 22));
+    var score = Math.max(15, Math.min(100, raw));
+    var stars = Math.max(1, Math.min(5, Math.round(score / 20)));
+    var text = c.lines[Math.floor(r() * c.lines.length)];
+    return { key:c.key, name:c.name, score:score, stars:stars, text:text };
+  });
+  var color = COLORS[Math.floor(r() * COLORS.length)];
+  var time = TIMES[Math.floor(r() * TIMES.length)];
+  var dir = DIRS[Math.floor(r() * DIRS.length)];
+  var advice = ADVICE[Math.floor(r() * ADVICE.length)];
+  var tier = total >= 86 ? 0 : total >= 74 ? 1 : total >= 63 ? 2 : 3;
+  return { total:total, cats:cats, color:color, time:time, dir:dir, advice:advice, title:TIERS[tier].title, desc:TIERS[tier].desc };
+}
+
+function starsHTML(n){
+  var out = '';
+  for(var i = 1; i <= 5; i++){
+    out += '<svg class="star' + (i <= n ? ' on' : '') + '" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg>';
+  }
+  return out;
+}
+
+/* ───────── 마스트헤드 ───────── */
+function renderMasthead(){
+  var now = new Date();
+  var line = fmtDateLong(now) + ' · ' + yearGanji(now.getFullYear(), now.getMonth() + 1, now.getDate()) + '년 ' + dayGanji(now.getFullYear(), now.getMonth() + 1, now.getDate()) + '일';
+  $('#today-line').textContent = line;
+}
+
+/* ───────── 화면 1: 오늘의 운세 ───────── */
+function renderFortune(){
+  var view = $('#view-fortune');
+  var p = state.profile;
+  if(!p || state.editing){ renderOnboard(); return; }
+  var now = new Date(), dk = dateKey(now);
+  var f = getFortune(p, dk);
+  var C = 2 * Math.PI * 76;
+  view.innerHTML =
+    '<div class="fortune-top">' +
+      '<section class="score-card" aria-label="오늘의 총운">' +
+        '<div class="score-ring">' +
+          '<svg viewBox="0 0 180 180" aria-hidden="true">' +
+            '<circle class="ring-bg" cx="90" cy="90" r="76"/>' +
+            '<circle class="ring-fg" cx="90" cy="90" r="76" style="stroke-dasharray:' + C.toFixed(1) + ';stroke-dashoffset:' + C.toFixed(1) + '" data-off="' + (C * (1 - f.total / 100)).toFixed(1) + '"/>' +
+          '</svg>' +
+          '<div class="score-center"><span class="score-num">' + f.total + '</span><span class="score-unit">점</span></div>' +
+        '</div>' +
+        '<div class="score-copy">' +
+          '<p class="eyebrow">오늘의 총운</p>' +
+          '<h2 class="score-title">' + f.title + '</h2>' +
+          '<p class="score-desc">' + f.desc + '</p>' +
+        '</div>' +
+      '</section>' +
+      '<section class="cats" aria-label="분야별 운세">' +
+        f.cats.map(function(c){
+          return '<article class="cat-card">' +
+            '<div class="cat-head">' +
+              '<span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#' + ICONS[c.key] + '"/></svg></span>' +
+              '<h3>' + c.name + '</h3>' +
+              '<span class="cat-stars" role="img" aria-label="5점 만점에 ' + c.stars + '점">' + starsHTML(c.stars) + '</span>' +
+            '</div>' +
+            '<p>' + c.text + '</p>' +
+          '</article>';
+        }).join('') +
+      '</section>' +
+      '<section class="lucky" aria-label="오늘의 행운">' +
+        '<h2 class="sec-title">오늘의 행운</h2>' +
+        '<div class="lucky-grid">' +
+          '<div class="lucky-tile"><span class="lucky-k">행운의 색</span><span class="swatch" style="background:' + f.color.c + '" aria-hidden="true"></span><strong>' + f.color.n + '</strong></div>' +
+          '<div class="lucky-tile"><span class="lucky-k">행운의 시간</span><span class="lucky-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-clock"/></svg></span><strong>' + f.time + '</strong></div>' +
+          '<div class="lucky-tile"><span class="lucky-k">행운의 방향</span><span class="lucky-ico" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><path d="M16 5.2l4.6 11.6h-9.2z" fill="currentColor" stroke="none" transform="rotate(' + f.dir.deg + ' 16 16)"/><circle cx="16" cy="16" r="1.5" fill="currentColor" stroke="none"/></svg></span><strong>' + f.dir.n + '</strong></div>' +
+        '</div>' +
+        '<blockquote class="advice"><span class="advice-k">오늘의 한 줄</span><p>' + f.advice + '</p></blockquote>' +
+      '</section>' +
+    '</div>' +
+    '<div class="profile-row">' +
+      '<span class="profile-info">내 별자리 · ' + profileLabel(p) + '</span>' +
+      '<button type="button" class="btn ghost sm" data-action="edit-profile">변경</button>' +
+    '</div>' +
+    '<p class="fineprint">운세는 생년월일과 오늘 날짜로 만든 재미와 성찰용 콘텐츠이며, 같은 날에는 언제 열어도 같은 결과가 나와요.</p>' +
+    noticeBox();
+
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){
+      var ring = $('.ring-fg', view);
+      if(ring) ring.style.strokeDashoffset = ring.getAttribute('data-off');
+    });
+  });
+}
+
+function renderOnboard(){
+  var view = $('#view-fortune');
+  var hasProfile = !!state.profile;
+  var dVal = state.draftDate || '';
+  var zVal = state.draftZod;
+  view.innerHTML =
+    '<section class="onboard">' +
+      '<svg class="onboard-art" viewBox="0 0 240 96" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">' +
+        '<path d="M120 18A28 28 0 1 0 120 74A38 38 0 0 1 120 18Z" fill="currentColor" fill-opacity=".14"/>' +
+        '<circle cx="46" cy="30" r="2" fill="currentColor" stroke="none"/><circle cx="68" cy="58" r="1.6" fill="currentColor" stroke="none"/><circle cx="26" cy="64" r="1.5" fill="currentColor" stroke="none"/>' +
+        '<circle cx="192" cy="26" r="2" fill="currentColor" stroke="none"/><circle cx="206" cy="58" r="1.5" fill="currentColor" stroke="none"/><circle cx="172" cy="70" r="1.6" fill="currentColor" stroke="none"/>' +
+        '<path d="M36 86h168" stroke-dasharray="1 7"/>' +
+        '<path d="M86 38l1.9 5.6 5.6 1.9-5.6 1.9-1.9 5.6-1.9-5.6-5.6-1.9 5.6-1.9z" fill="currentColor" stroke="none"/>' +
+        '<path d="M160 34l1.5 4.5 4.5 1.5-4.5 1.5-1.5 4.5-1.5-4.5-4.5-1.5 4.5-1.5z" fill="currentColor" stroke="none"/>' +
+      '</g></svg>' +
+      '<p class="eyebrow center">' + (hasProfile ? '내 별자리 바꾸기' : '오늘의 별') + '</p>' +
+      '<h2 class="onboard-title">' + (hasProfile ? '내 별자리를 다시 알려주세요' : '오늘의 별에게 내 별자리를 알려주세요') + '</h2>' +
+      '<p class="onboard-sub">생년월일을 한 번만 입력하면, 매일 아침 나만의 운세를 별이 전해드려요.</p>' +
+      '<form id="profile-form" novalidate>' +
+        '<fieldset>' +
+          '<legend class="field-label">생년월일</legend>' +
+          '<input type="date" id="birth-date" name="birth" min="1900-01-01" max="' + dateKey() + '" value="' + dVal + '" aria-label="생년월일">' +
+        '</fieldset>' +
+        '<div class="or-line"><span>또는 띠로 알려주기</span></div>' +
+        '<div class="zod-grid" role="radiogroup" aria-label="태어난 띠 선택">' +
+          ANIMALS.map(function(a, i){
+            var on = (zVal === i);
+            return '<button type="button" class="zod' + (on ? ' on' : '') + '" role="radio" aria-checked="' + on + '" data-action="pick-zod" data-z="' + i + '">' + a + '띠</button>';
+          }).join('') +
+        '</div>' +
+        '<p class="form-error" id="form-error" role="alert" hidden></p>' +
+        '<button type="submit" class="btn gold wide">' + (hasProfile ? '저장하고 운세 보기' : '내 운세 보기') + '</button>' +
+        (hasProfile ? '<button type="button" class="btn ghost wide" data-action="cancel-edit">취소</button>' : '') +
+      '</form>' +
+      '<p class="privacy-note">입력한 생년월일은 이 기기의 이 앱에만 저장되고 밖으로 나가지 않아요.</p>' +
+      noticeBox() +
+    '</section>';
+}
+
+/* ───────── 화면 2: 오늘의 타로 ───────── */
+function frontFace(c, rev){
+  return '<div class="tcard-face tcard-front">' +
+    '<div class="card-frame">' +
+      '<span class="card-roman">' + c.num + '</span>' +
+      '<svg class="card-art' + (rev ? ' flip-art' : '') + '" viewBox="0 0 200 280" aria-hidden="true"><use href="#arc-' + c.idx + '"/></svg>' +
+      '<span class="card-name">' + c.n + '</span>' +
+    '</div>' +
+  '</div>';
+}
+function backFace(){
+  return '<div class="tcard-face tcard-back"><svg viewBox="0 0 200 280" aria-hidden="true"><use href="#card-back"/></svg></div>';
+}
+function getTodayTarot(){
+  var raw = store.get('tarot.' + dateKey());
+  if(!raw) return null;
+  try {
+    var o = JSON.parse(raw);
+    if(o && typeof o.c === 'number' && TAROT[o.c]) return { c:o.c, r:!!o.r };
+  } catch(e){}
+  return null;
+}
+function renderTarot(animate){
+  var view = $('#view-tarot');
+  var drawn = getTodayTarot();
+  var today = dateKey();
+
+  if(drawn){
+    var c = TAROT[drawn.c], rev = drawn.r;
+    var confirmKey = 'tarot.' + today;
+    view.innerHTML =
+      '<div class="tarot-result">' +
+        '<p class="eyebrow center">오늘의 타로 · ' + fmtDateLong(new Date()) + '</p>' +
+        '<div class="card-stage">' +
+          '<div class="tcard big' + (animate ? ' start-back' : '') + '" id="result-card" role="img" aria-label="' + c.n + ' ' + (rev ? '역방향' : '정방향') + ' 카드">' +
+            '<div class="tcard-inner">' + frontFace(c, rev) + backFace() + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="result-head">' +
+          '<span class="card-numeral">' + c.num + '</span>' +
+          '<h2 class="result-name">' + c.n + '</h2>' +
+          '<span class="dir-pill ' + (rev ? 'rev' : 'up') + '">' + (rev ? '역방향' : '정방향') + '</span>' +
+        '</div>' +
+        '<p class="result-en">' + c.e + '</p>' +
+        '<div class="kw-row">' + c.k.map(function(k){ return '<span class="kw">' + k + '</span>'; }).join('') + '</div>' +
+        '<div class="msg-card"><p class="eyebrow">오늘의 메시지</p><p class="msg-text">' + (rev ? c.r : c.u) + '</p></div>' +
+        '<div class="tip-card">' +
+          '<svg class="tip-mark" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tip"/></svg>' +
+          '<div><p class="eyebrow">오늘의 실천</p><p>' + (rev ? c.rt : c.ut) + '</p></div>' +
+        '</div>' +
+        '<p class="next-note">오늘의 카드는 하루에 한 장이에요. 내일 새 카드가 기다리고 있어요.</p>' +
+        '<div class="row-actions">' +
+          '<button type="button" class="btn ghost sm" data-action="tarot-redraw">다시 뽑기</button>' +
+          '<button type="button" class="btn ghost sm" data-action="go-vault">보관함에서 보기</button>' +
+        '</div>' +
+        (state.confirmKey === confirmKey ?
+          '<div class="confirm-bar" style="margin-top:10px" role="group" aria-label="다시 뽑기 확인">' +
+            '<span>오늘 뽑은 카드를 지우고 다시 뽑을까요?</span>' +
+            '<span class="confirm-btns">' +
+              '<button type="button" class="btn ghost sm" data-action="del-no">취소</button>' +
+              '<button type="button" class="btn danger sm" data-action="tarot-redraw-yes">다시 뽑기</button>' +
+            '</span>' +
+          '</div>' : '') +
+      '</div>';
+    if(animate){
+      setTimeout(function(){
+        var el = $('#result-card');
+        if(el) el.classList.remove('start-back');
+      }, 70);
+    }
+    return;
+  }
+
+  var hasPast = collectVault().some(function(it){ return it.kind === 'tarot'; });
+  view.innerHTML =
+    '<div class="tarot-spread">' +
+      '<p class="eyebrow center">오늘의 타로</p>' +
+      '<h2 class="view-title">카드 한 장을 골라 주세요</h2>' +
+      '<p class="view-sub">잠시 숨을 고르고 오늘의 질문을 떠올려요.<br>다섯 장의 카드 중 마음이 가는 한 장을 탭하세요.</p>' +
+      '<div class="spread" id="spread" role="group" aria-label="타로 카드 다섯 장">' +
+        [0,1,2,3,4].map(function(i){
+          return '<button type="button" class="pick" data-action="draw-tarot" data-i="' + i + '" aria-label="카드 ' + (i + 1) + '번 뽑기">' +
+            '<span class="tcard back-only"><span class="tcard-inner">' + backFace() + '</span></span>' +
+          '</button>';
+        }).join('') +
+      '</div>' +
+      '<p class="spread-hint">카드의 정·역방향은 무작위로 정해져요.</p>' +
+      (hasPast ? '<button type="button" class="link-btn" data-action="go-vault">지난 타로 보관함에서 보기</button>' : '') +
+    '</div>';
+}
+
+function drawTarot(ev){
+  var idx = randInt(22);
+  var rev = randInt(100) < 30 ? 1 : 0;
+  store.set('tarot.' + dateKey(), JSON.stringify({ c:idx, r:rev }));
+  state.confirmKey = null;
+  var animate = !isAutomated(ev);
+  updateVaultBadge();
+  renderTarot(animate);
+  if(animate) window.scrollTo({ top:0, behavior:'smooth' });
+}
+
+/* ───────── 화면 3: 오늘의 행운 번호 ───────── */
+function randomLotto(){
+  var pool = [];
+  for(var i = 1; i <= 45; i++) pool.push(i);
+  var out = [];
+  for(var k = 0; k < 6; k++){
+    var j = randInt(pool.length);
+    out.push(pool.splice(j, 1)[0]);
+  }
+  var bonus = pool[randInt(pool.length)];
+  out.sort(function(a, b){ return a - b; });
+  return { n:out, b:bonus };
+}
+function ballsHTML(draw, animate){
+  if(!draw){
+    var empties = '';
+    for(var i = 0; i < 6; i++) empties += '<span class="ball empty" aria-hidden="true">?</span>';
+    return '<div class="ball-line" role="img" aria-label="아직 번호를 뽑지 않았습니다">' + empties + '<span class="plus" aria-hidden="true">+</span><span class="ball empty bonus" aria-hidden="true">?</span></div>';
+  }
+  var cls = animate ? ' pop' : '';
+  function dl(i){ return animate ? ' style="animation-delay:' + (i * 55) + 'ms"' : ''; }
+  var main = draw.n.map(function(x, i){ return '<span class="ball' + cls + '"' + dl(i) + '>' + x + '</span>'; }).join('');
+  var bonus = '<span class="ball bonus' + cls + '"' + dl(6) + '>' + draw.b + '</span>';
+  return '<div class="ball-line" role="img" aria-label="행운 번호 ' + draw.n.join(', ') + ' 그리고 보너스 ' + draw.b + '">' + main + '<span class="plus" aria-hidden="true">+</span>' + bonus + '</div>';
+}
+function savedNumbersCount(){
+  return store.keys().filter(function(k){ return k && k.indexOf('numbers.') === 0 && store.get(k); }).length;
+}
+function renderNumbers(animate){
+  var view = $('#view-numbers');
+  var stillSaved = !!(state.draw && store.get('numbers.' + state.draw.id));
+  state.savedId = stillSaved ? state.draw.id : null;
+  var count = savedNumbersCount();
+  view.innerHTML =
+    '<div class="numbers-view">' +
+      '<p class="eyebrow center">오늘의 행운 번호</p>' +
+      '<h2 class="view-title">오늘 나를 부르는 숫자</h2>' +
+      '<p class="view-sub">1부터 45까지, 행운의 번호 여섯 개와 보너스 한 개를 뽑아요.</p>' +
+      '<div class="ball-panel" id="ball-panel">' + ballsHTML(state.draw, animate) + '</div>' +
+      '<div class="num-actions">' +
+        '<button type="button" class="btn gold" id="draw-btn" data-action="draw-numbers">' + (state.draw ? '다시 뽑기' : '번호 뽑기') + '</button>' +
+        '<button type="button" class="btn outline" id="save-btn" data-action="save-numbers"' + (!state.draw || state.savedId ? ' disabled' : '') + '>' + (state.savedId ? '저장됨' : '이 조합 저장') + '</button>' +
+      '</div>' +
+      '<button type="button" class="saved-link" data-action="go-vault">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-vault"/></svg>' +
+        '보관함에 저장한 행운 번호 <strong>' + count + '</strong>개 보기' +
+      '</button>' +
+      '<p class="num-note">마음에 드는 조합이 나오면 <b>이 조합 저장</b>을 눌러 보관함에 담아 두세요. 오늘 뽑은 조합을 다시 하고 싶을 때는 <b>다시 뽑기</b>를 누르면 돼요.</p>' +
+      '<p class="fineprint">행운 번호는 재미로 보는 것입니다. ' + NOTICE_DISCLAIMER + ' 복권 구매나 중요한 결정의 근거로 삼지 마세요.</p>' +
+    '</div>';
+}
+function drawNumbers(ev){
+  if(state.rollTimer){ clearInterval(state.rollTimer); state.rollTimer = null; }
+  var res = randomLotto();
+  var id = 'm' + randToken(5);
+  var guard = 0;
+  while(store.get('numbers.' + id) && guard++ < 5) id = 'm' + randToken(5);
+  state.draw = { id:id, d:dateKey(), n:res.n, b:res.b };
+  state.savedId = null;
+  var trusted = !isAutomated(ev);
+  renderNumbers(false);
+  if(trusted){
+    var panel = $('#ball-panel');
+    if(!panel) return;
+    var ballEls = $$('.ball', panel);
+    ballEls.forEach(function(b){ b.classList.add('rolling'); });
+    var t0 = Date.now();
+    state.rollTimer = setInterval(function(){
+      var done = Date.now() - t0 > 520;
+      ballEls.forEach(function(b, bi){
+        if(!done){ b.textContent = String(1 + randInt(45)); }
+        else {
+          b.textContent = String(bi < 6 ? res.n[bi] : res.b);
+          b.classList.remove('rolling');
+          b.classList.add('pop');
+          b.style.animationDelay = (bi * 55) + 'ms';
+        }
+      });
+      if(done){ clearInterval(state.rollTimer); state.rollTimer = null; }
+    }, 55);
+  }
+  // 스크립트로 누른 경우(체험·미리보기)에는 굴림·팝 애니메이션 없이 최종 숫자만 바로 보여 준다.
+  window.scrollTo({ top:0, behavior: trusted ? 'smooth' : 'auto' });
+}
+function saveNumbers(){
+  if(!state.draw || state.savedId) return;
+  var rec = { id:state.draw.id, d:state.draw.d, n:state.draw.n, b:state.draw.b };
+  store.set('numbers.' + state.draw.id, JSON.stringify(rec));
+  state.savedId = state.draw.id;
+  updateVaultBadge();
+  renderNumbers(false);
+  toast('행운 번호를 보관함에 저장했어요.');
+}
+
+/* ───────── 화면 4: 내 보관함 ───────── */
+function collectVault(){
+  var items = [];
+  store.keys().forEach(function(k){
+    if(!k) return;
+    if(k.indexOf('tarot.') === 0){
+      var raw = store.get(k); if(!raw) return;
+      try {
+        var o = JSON.parse(raw);
+        var d = k.slice(6);
+        if(o && typeof o.c === 'number' && TAROT[o.c] && /^\d{4}-\d{2}-\d{2}$/.test(d)){
+          items.push({ key:k, kind:'tarot', date:d, c:o.c, r:!!o.r });
+        }
+      } catch(e){}
+    } else if(k.indexOf('numbers.') === 0){
+      var raw2 = store.get(k); if(!raw2) return;
+      try {
+        var o2 = JSON.parse(raw2);
+        if(o2 && Array.isArray(o2.n) && o2.n.length === 6 && typeof o2.b === 'number' && /^\d{4}-\d{2}-\d{2}$/.test(o2.d || '')){
+          items.push({ key:k, kind:'numbers', date:o2.d, n:o2.n, b:o2.b });
+        }
+      } catch(e){}
+    }
+  });
+  items.sort(function(a, b){
+    if(a.date !== b.date) return a.date < b.date ? 1 : -1;
+    if(a.kind !== b.kind) return a.kind === 'tarot' ? -1 : 1;
+    return a.key < b.key ? -1 : a.key > b.key ? 1 : 0;
+  });
+  return items;
+}
+function updateVaultBadge(){
+  var items = collectVault();
+  var badge = $('#vault-badge');
+  if(items.length){ badge.textContent = String(items.length); badge.hidden = false; }
+  else badge.hidden = true;
+  return items.length;
+}
+function confirmBar(key, text, yesLabel){
+  return '<div class="confirm-bar" role="group" aria-label="삭제 확인">' +
+    '<span>' + text + '</span>' +
+    '<span class="confirm-btns">' +
+      '<button type="button" class="btn ghost sm" data-action="del-no">취소</button>' +
+      '<button type="button" class="btn danger sm" data-action="del-yes" data-key="' + esc(key) + '">' + yesLabel + '</button>' +
+    '</span>' +
+  '</div>';
+}
+function tarotRow(it){
+  var c = TAROT[it.c], rev = it.r;
+  var confirm = state.confirmKey === it.key ? confirmBar(it.key, '이 타로 기록을 삭제할까요?', '삭제') : '';
+  return '<div class="rec-wrap">' +
+    '<div class="rec">' +
+      '<div class="mini-card' + (rev ? ' rev' : '') + '" aria-hidden="true"><svg viewBox="0 0 200 280"><use href="#arc-' + c.idx + '"/></svg></div>' +
+      '<div class="rec-body">' +
+        '<div class="rec-top">' +
+          '<span class="rec-kind">타로</span>' +
+          '<span class="rec-title">' + (c.num !== '0' ? c.num + '. ' : '') + c.n + '</span>' +
+          '<span class="dir-pill ' + (rev ? 'rev' : 'up') + ' sm">' + (rev ? '역방향' : '정방향') + '</span>' +
+        '</div>' +
+        '<p class="rec-msg">' + (rev ? c.r : c.u) + '</p>' +
+        '<p class="rec-tip">실천 · ' + (rev ? c.rt : c.ut) + '</p>' +
+      '</div>' +
+      '<button type="button" class="icon-btn" data-action="del-ask" data-key="' + esc(it.key) + '" aria-label="' + c.n + ' 타로 기록 삭제"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-trash"/></svg></button>' +
+    '</div>' + confirm +
+  '</div>';
+}
+function numRow(it){
+  var balls = it.n.map(function(x){ return '<span class="ball sm">' + x + '</span>'; }).join('') +
+    '<span class="plus" aria-hidden="true">+</span><span class="ball sm bonus">' + it.b + '</span>';
+  var confirm = state.confirmKey === it.key ? confirmBar(it.key, '이 행운 번호 조합을 삭제할까요?', '삭제') : '';
+  return '<div class="rec-wrap">' +
+    '<div class="rec num-rec">' +
+      '<div class="rec-body">' +
+        '<div class="rec-top"><span class="rec-kind">행운 번호</span><span class="rec-sub">1~45 중 6개 + 보너스</span></div>' +
+        '<div class="ball-line" role="img" aria-label="행운 번호 ' + it.n.join(', ') + ' 그리고 보너스 ' + it.b + '">' + balls + '</div>' +
+      '</div>' +
+      '<button type="button" class="icon-btn" data-action="del-ask" data-key="' + esc(it.key) + '" aria-label="행운 번호 조합 삭제"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-trash"/></svg></button>' +
+    '</div>' + confirm +
+  '</div>';
+}
+function renderVault(){
+  var view = $('#view-vault');
+  var items = collectVault();
+  if(!items.length){
+    view.innerHTML =
+      '<div class="vault-empty">' +
+        '<svg class="empty-moon" viewBox="0 0 64 64" aria-hidden="true"><path d="M34 12A21 21 0 1 0 50 46A16 16 0 0 1 34 12Z"/></svg>' +
+        '<p class="eyebrow center">내 보관함</p>' +
+        '<h2 class="view-title">아직 모아 둔 기록이 없어요</h2>' +
+        '<p class="view-sub">오늘 뽑은 타로와 저장한 행운 번호가 날짜별로 이곳에 차곡차곡 쌓여요.</p>' +
+        '<div class="row-actions" style="margin-top:18px">' +
+          '<button type="button" class="btn gold sm" data-action="go-tarot">오늘 타로 뽑기</button>' +
+          '<button type="button" class="btn ghost sm" data-action="go-numbers">행운 번호 뽑기</button>' +
+        '</div>' +
+      '</div>';
+    return;
+  }
+  var groups = [];
+  items.forEach(function(it){
+    var g = null;
+    for(var i = 0; i < groups.length; i++) if(groups[i].date === it.date){ g = groups[i]; break; }
+    if(!g){ g = { date:it.date, items:[] }; groups.push(g); }
+    g.items.push(it);
+  });
+  var today = dateKey();
+  var body = groups.map(function(g){
+    var dt = parseDateKey(g.date);
+    var label = isNaN(dt.getTime()) ? g.date : fmtDateLong(dt);
+    var rows = g.items.map(function(it){ return it.kind === 'tarot' ? tarotRow(it) : numRow(it); }).join('');
+    return '<section class="vault-group">' +
+      '<h3 class="vault-date">' + label + (g.date === today ? '<span class="today-chip">오늘</span>' : '') + '</h3>' +
+      rows +
+    '</section>';
+  }).join('');
+  view.innerHTML =
+    '<div class="vault">' +
+      '<div class="vault-head">' +
+        '<p class="eyebrow">보관함</p>' +
+        '<h2 class="view-title">내가 모은 오늘의 기록</h2>' +
+        '<p class="view-sub">날짜별로 타로 카드와 저장한 행운 번호를 다시 볼 수 있어요.</p>' +
+      '</div>' +
+      body +
+      '<p class="fineprint">기록은 이 기기의 이 앱에만 저장돼요. 필요 없는 기록은 휴지통을 눌러 지울 수 있어요.</p>' +
+    '</div>';
+}
+
+/* ───────── 탭 · 토스트 ───────── */
+var toastTimer = null;
+function toast(msg){
+  var t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  if(toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2400);
+}
+function switchTab(name, keepScroll){
+  if(['fortune','tarot','numbers','vault'].indexOf(name) < 0) name = 'fortune';
+  state.tab = name;
+  try { sessionStorage.setItem('df_tab', name); } catch(e){}
+  $$('.tab').forEach(function(b){
+    var on = b.getAttribute('data-tab') === name;
+    b.classList.toggle('is-active', on);
+    if(on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  });
+  $$('.view').forEach(function(v){
+    if(v.getAttribute('data-view') === name) v.removeAttribute('hidden');
+    else v.setAttribute('hidden', '');
+  });
+  if(name === 'fortune') renderFortune();
+  else if(name === 'tarot') renderTarot(false);
+  else if(name === 'numbers') renderNumbers(false);
+  else if(name === 'vault') renderVault();
+  updateVaultBadge();
+  if(!keepScroll) window.scrollTo(0, 0);
+}
+
+/* ───────── 이벤트 ───────── */
+document.addEventListener('click', function(e){
+  var tab = e.target.closest ? e.target.closest('.tab') : null;
+  if(tab){
+    switchTab(tab.getAttribute('data-tab'));
+    return;
+  }
+  var el = e.target.closest ? e.target.closest('[data-action]') : null;
+  if(!el) return;
+  var a = el.getAttribute('data-action');
+
+  if(a === 'edit-profile'){
+    state.editing = true;
+    state.draftDate = state.profile && state.profile.type === 'd' ? state.profile.v : '';
+    state.draftZod = state.profile && state.profile.type === 'z' ? state.profile.z : null;
+    renderFortune();
+    window.scrollTo({ top:0, behavior:'smooth' });
+  } else if(a === 'cancel-edit'){
+    state.editing = false;
+    renderFortune();
+  } else if(a === 'pick-zod'){
+    state.draftZod = Number(el.getAttribute('data-z'));
+    state.draftDate = '';
+    var di = $('#birth-date'); if(di) di.value = '';
+    $$('.zod').forEach(function(z){
+      var on = Number(z.getAttribute('data-z')) === state.draftZod;
+      z.classList.toggle('on', on);
+      z.setAttribute('aria-checked', String(on));
+    });
+    var err = $('#form-error'); if(err) err.hidden = true;
+  } else if(a === 'draw-tarot'){
+    drawTarot(e);
+  } else if(a === 'tarot-redraw'){
+    state.confirmKey = 'tarot.' + dateKey();
+    renderTarot(false);
+  } else if(a === 'tarot-redraw-yes'){
+    store.del('tarot.' + dateKey());
+    state.confirmKey = null;
+    updateVaultBadge();
+    renderTarot(false);
+    toast('오늘의 카드를 다시 뽑아요.');
+  } else if(a === 'draw-numbers'){
+    drawNumbers(e);
+  } else if(a === 'save-numbers'){
+    saveNumbers();
+  } else if(a === 'go-vault'){
+    switchTab('vault');
+  } else if(a === 'go-tarot'){
+    switchTab('tarot');
+  } else if(a === 'go-numbers'){
+    switchTab('numbers');
+  } else if(a === 'del-ask'){
+    state.confirmKey = el.getAttribute('data-key');
+    if(state.tab === 'vault') renderVault(); else if(state.tab === 'tarot') renderTarot(false);
+  } else if(a === 'del-no'){
+    state.confirmKey = null;
+    if(state.tab === 'vault') renderVault(); else if(state.tab === 'tarot') renderTarot(false);
+  } else if(a === 'del-yes'){
+    var k = el.getAttribute('data-key');
+    if(k && (k.indexOf('tarot.') === 0 || k.indexOf('numbers.') === 0)){
+      store.del(k);
+      state.confirmKey = null;
+      updateVaultBadge();
+      if(state.tab === 'vault') renderVault(); else if(state.tab === 'tarot') renderTarot(false);
+      toast('기록을 삭제했어요.');
+    }
+  }
+});
+
+document.addEventListener('input', function(e){
+  if(e.target && e.target.id === 'birth-date'){
+    state.draftDate = e.target.value || '';
+    if(state.draftDate){
+      state.draftZod = null;
+      $$('.zod').forEach(function(z){ z.classList.remove('on'); z.setAttribute('aria-checked', 'false'); });
+    }
+    var err = $('#form-error'); if(err) err.hidden = true;
+  }
+});
+
+document.addEventListener('submit', function(e){
+  if(!e.target || e.target.id !== 'profile-form') return;
+  e.preventDefault();
+  var raw = null;
+  if(state.draftDate){
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(state.draftDate);
+    if(m){
+      var y = Number(m[1]), mo = Number(m[2]), da = Number(m[3]);
+      var test = new Date(y, mo - 1, da);
+      if(y >= 1900 && test.getFullYear() === y && test.getMonth() === mo - 1 && test.getDate() === da && test.getTime() <= Date.now()){
+        raw = 'd:' + state.draftDate;
+      }
+    }
+  } else if(state.draftZod !== null && state.draftZod !== undefined){
+    raw = 'z:' + state.draftZod;
+  }
+  if(!raw){
+    var err = $('#form-error');
+    if(err){ err.textContent = '생년월일을 입력하거나 띠를 하나 선택해 주세요.'; err.hidden = false; }
+    return;
+  }
+  store.set('profile', raw);
+  state.profile = loadProfile();
+  state.editing = false;
+  renderFortune();
+  window.scrollTo({ top:0, behavior:'smooth' });
+  toast('내 별자리를 저장했어요. 매일 아침 새 운세를 보여드릴게요.');
+});
+
+document.addEventListener('visibilitychange', function(){
+  if(document.hidden) return;
+  var nk = dateKey();
+  if(nk !== lastDayKey){
+    lastDayKey = nk;
+    renderMasthead();
+    state.confirmKey = null;
+    switchTab(state.tab, true);
+  }
+});
+
+/* ───────── 시작 ───────── */
+function init(){
+  renderMasthead();
+  state.profile = loadProfile();
+  var saved = 'fortune';
+  try { saved = sessionStorage.getItem('df_tab') || 'fortune'; } catch(e){}
+  switchTab(saved);
+}
+init();
+
+/* ───────── PWA: 서비스 워커 등록(오프라인 캐시) ───────── */
+if('serviceWorker' in navigator){
+  window.addEventListener('load', function(){
+    try { navigator.serviceWorker.register('sw.js').catch(function(){}); } catch(e){}
+  });
+}
+})();
+</script>
+</body>
+</html>
